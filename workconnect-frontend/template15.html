@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV Template 15 - Modern Blue</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .dot-row {
+      display: flex;
+      gap: 4px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #e5e7eb;
+    }
+
+    .dot.active {
+      background-color: #06b6d4;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 8px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background-color: #0284c7;
+    }
+
+    .timeline-point {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 20px;
+    }
+
+    .timeline-point::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 5px;
+      width: 12px;
+      height: 12px;
+      background-color: #0284c7;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-white p-6">
+  <div class="max-w-5xl mx-auto flex border shadow-lg rounded-lg overflow-hidden">
+    <!-- Left Sidebar -->
+    <div class="w-1/3 bg-gray-100 p-6 flex flex-col items-center text-center">
+      <img src="profile.jpg" class="w-28 h-28 object-cover rounded-full border-4 border-blue-500 mb-4" alt="Profile Photo">
+      <h2 class="text-xl font-bold text-gray-800 mb-1">HARRY NELSON</h2>
+      <p class="text-blue-800 font-semibold mb-4">GRAPHIC DESIGNER</p>
+
+      <div class="text-left w-full mt-4">
+        <h3 class="text-sm font-bold text-gray-700 mb-2">CONTACT</h3>
+        <p class="text-sm text-gray-700 mb-1">📧 helpshared@gmail.com</p>
+        <p class="text-sm text-gray-700 mb-1">📞 +0112 3456 7890</p>
+        <p class="text-sm text-gray-700 mb-1">🏠 Longstreet 123 Province</p>
+        <p class="text-sm text-gray-700 mb-4">🌐 www.helpshared.com</p>
+
+        <h3 class="text-sm font-bold text-gray-700 mb-2">SKILLS</h3>
+        <div class="mb-1">Web Design
+          <div class="dot-row mt-1">
+            <div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+          </div>
+        </div>
+        <div class="mb-1">Graphic Design
+          <div class="dot-row mt-1">
+            <div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot"></div>
+          </div>
+        </div>
+        <div class="mb-1">UI Design
+          <div class="dot-row mt-1">
+            <div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+          </div>
+        </div>
+        <div class="mb-1">Drawing
+          <div class="dot-row mt-1">
+            <div class="dot active"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          </div>
+        </div>
+        <div class="mb-4">Animation
+          <div class="dot-row mt-1">
+            <div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot active"></div>
+          </div>
+        </div>
+
+        <h3 class="text-sm font-bold text-gray-700 mb-2">HOBBIES</h3>
+        <ul class="text-sm list-disc list-inside text-gray-700">
+          <li>Football</li>
+          <li>Writing</li>
+          <li>Music</li>
+          <li>Travel</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="w-2/3 p-6">
+      <h3 class="bg-gradient-to-r from-blue-800 to-cyan-500 text-white font-bold px-4 py-2 rounded-full w-max mb-4">ABOUT ME</h3>
+      <p class="text-sm text-gray-800 mb-6">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        Ut enim ad minim veniam, quis nostrud exercitation ullamco.
+      </p>
+
+      <h3 class="bg-gradient-to-r from-blue-800 to-cyan-500 text-white font-bold px-4 py-2 rounded-full w-max mb-4">EDUCATION</h3>
+      <div class="relative timeline mb-6">
+        <div class="timeline-point">
+          <p class="text-sm font-bold text-gray-800">2009 - 2012: FIRST UNIVERSITY</p>
+          <p class="text-sm text-gray-600">Lorem ipsum dolor sit amet, elit, sed do ut labore amet, sed tempor ut labore dolore.</p>
+        </div>
+        <div class="timeline-point">
+          <p class="text-sm font-bold text-gray-800">2012 - 2015: SECOND UNIVERSITY</p>
+          <p class="text-sm text-gray-600">Lorem ipsum dolor sit amet, elit, sed labore tempor ut labore dolore magna aliqua.</p>
+        </div>
+        <div class="timeline-point">
+          <p class="text-sm font-bold text-gray-800">2015 - 2017: THIRD UNIVERSITY</p>
+          <p class="text-sm text-gray-600">Lorem ipsum labore et ipsum dolor amet, elit, sed tempor ut labore dolore magna.</p>
+        </div>
+      </div>
+
+      <h3 class="bg-gradient-to-r from-blue-800 to-cyan-500 text-white font-bold px-4 py-2 rounded-full w-max mb-4">EXPERIENCE</h3>
+      <div class="relative timeline">
+        <div class="timeline-point">
+          <p class="text-sm font-bold text-gray-800">2017 - 2019: FIRST COMPANY</p>
+          <p class="text-sm text-gray-600">Lorem ipsum dolor sit amet, elit, sed do ut labore et amet.</p>
+        </div>
+        <div class="timeline-point">
+          <p class="text-sm font-bold text-gray-800">2019 - 2021: SECOND COMPANY</p>
+          <p class="text-sm text-gray-600">Lorem ipsum dolor sit amet, elit, sed do tempor ut labore dolore magna.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

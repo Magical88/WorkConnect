@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Available Jobs - WorkConnect CM</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .lang-toggle, .dark-toggle {
+      position: fixed;
+      top: 1rem;
+      z-index: 50;
+    }
+    .lang-toggle {
+      right: 4rem;
+    }
+    .dark-toggle {
+      right: 1rem;
+    }
+
+    body.dark-mode {
+      background-color: #1f2937;
+      color: #f9fafb;
+    }
+
+    body.dark-mode header,
+    body.dark-mode footer,
+    body.dark-mode section,
+    body.dark-mode .bg-white,
+    body.dark-mode .p-4 {
+      background-color: #2d3748 !important;
+      color: #f9fafb !important;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans">
+
+  <!-- Language Toggle -->
+  <div class="lang-toggle">
+    <select id="languageSelect" class="p-2 rounded-md border">
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+    </select>
+  </div>
+
+  <!-- Dark Mode Toggle -->
+  <div class="dark-toggle">
+    <button id="toggleDark" class="p-2 rounded-md border bg-gray-300">🌙</button>
+  </div>
+
+  <!-- Header -->
+  <header class="bg-blue-800 text-white p-4 text-center text-2xl font-bold">
+    WorkConnect CM - Available Jobs
+  </header>
+
+  <!-- Search Filter -->
+  <div class="p-4 bg-white shadow-md">
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="Search by title, location or company..."
+      class="w-full p-3 border rounded-md focus:outline-none"
+    />
+  </div>
+
+  <!-- Job Listings -->
+  <section class="p-6">
+    <h2 class="text-2xl font-bold mb-4 translate" data-en="Jobs in" data-fr="Emplois en">Jobs in</h2>
+    <span id="categoryName" class="block text-lg font-semibold mb-4">...</span>
+    <div id="jobList" class="p-4 grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white pt-10 pb-6 mt-16">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-5 gap-8 text-sm">
+      <div>
+        <img src="logo.png" alt="WorkConnect CM Logo" class="w-16 h-16 mb-2 rounded shadow-lg" />
+        <p class="text-gray-300">
+          WorkConnect CM is your trusted partner for job search and hiring in Cameroon.
+          Empowering careers, enabling growth.
+        </p>
+      </div>
+      <div>
+        <h3 class="font-bold mb-3 text-purple-400" data-i18n="about_us">About Us</h3>
+        <ul class="space-y-2 text-gray-400">
+          <li><a href="our-story.html" class="hover:underline" data-i18n="our_story">Our Story</a></li>
+          <li><a href="careers.html" class="hover:underline" data-i18n="careers">Careers</a></li>
+          <li><a href="team.html" class="hover:underline" data-i18n="team">Team</a></li>
+          <li><a href="press.html" class="hover:underline" data-i18n="press">Press</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-bold mb-3 text-purple-400" data-i18n="services">Services</h3>
+        <ul class="space-y-2 text-gray-400">
+          <li><a href="#" class="hover:underline" data-i18n="find_jobs">Find Jobs</a></li>
+          <li><a href="#" class="hover:underline" data-i18n="post_a_job">Post a Job</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-bold mb-3 text-purple-400" data-i18n="contact">Contact</h3>
+        <p class="text-gray-400"><span data-i18n="email">Email</span>: info@workconnect.cm</p>
+        <p class="text-gray-400"><span data-i18n="phone">Phone</span>: +237 6XX XXX XXX</p>
+        <p class="text-gray-400"><span data-i18n="location">Location</span>: Yaoundé, Cameroon</p>
+      </div>
+      <div>
+        <h3 class="font-bold mb-3 text-purple-400" data-i18n="follow_us">Follow Us</h3>
+        <div class="flex space-x-4 mt-2">
+          <a href="#" class="hover:text-purple-300"><i class="fab fa-instagram"></i> Instagram</a>
+          <a href="#" class="hover:text-purple-300"><i class="fab fa-tiktok"></i> Tiktok</a>
+          <a href="#" class="hover:text-purple-300"><i class="fab fa-facebook"></i> Facebook</a>
+          <a href="#" class="hover:text-purple-300"><i class="fab fa-twitter"></i> Twitter</a>
+        </div>
+      </div>
+    </div>
+    <div class="mt-10 border-t border-gray-700 pt-4 text-center text-gray-500 text-xs" data-i18n="copyright">
+      &copy; 2025 WorkConnect CM. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Script -->
+  <script>
+    const jobList = document.getElementById("jobList");
+    const searchInput = document.getElementById("searchInput");
+    const languageSelect = document.getElementById("languageSelect");
+    const toggleDark = document.getElementById("toggleDark");
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const selectedCompany = urlParams.get("company");
+    const selectedCategory = localStorage.getItem("selectedCategory");
+
+    const categoryName = selectedCompany || selectedCategory || "All Jobs";
+    document.getElementById("categoryName").textContent = categoryName;
+
+    async function fetchAndRenderJobs() {
+      try {
+        const res = await fetch("http://localhost:5001/api/jobs");
+        const jobs = await res.json();
+
+        let filtered = jobs;
+
+        if (selectedCompany) {
+          filtered = jobs.filter(job => job.company.toLowerCase() === selectedCompany.toLowerCase());
+        } else if (selectedCategory) {
+          filtered = jobs.filter(job => job.category === selectedCategory);
+        }
+        renderJobs(filtered);
+
+        searchInput.addEventListener("input", () => {
+          const term = searchInput.value.toLowerCase();
+          const searched = filtered.filter(job =>
+            job.title.toLowerCase().includes(term) ||
+            job.location.toLowerCase().includes(term) ||
+            job.company.toLowerCase().includes(term)
+          );
+          renderJobs(searched);
+        });
+      } catch (err) {
+        console.error("Error loading jobs:", err);
+        jobList.innerHTML = "<p>Error loading jobs.</p>";
+      }
+    }
+
+    function renderJobs(jobs) {
+      jobList.innerHTML = "";
+      if (jobs.length === 0) {
+        jobList.innerHTML = '<p class="text-gray-600">No jobs found in this category.</p>';
+        return;
+      }
+
+      jobs.forEach(job => {
+        const div = document.createElement("div");
+        div.className = "bg-white p-6 shadow-md rounded-md";
+
+        div.innerHTML = `
+          <div class="flex items-center space-x-4 mb-4">
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="logo" class="w-12 h-12">
+            <div>
+              <h2 class="text-xl font-bold">${job.title}</h2>
+              <p class="text-sm text-gray-600">${job.company}</p>
+            </div>
+          </div>
+          <p><strong class="translate" data-en="Location:" data-fr="Lieu:">Location:</strong> ${job.location}</p>
+          <p><strong class="translate" data-en="Salary:" data-fr="Salaire:">Salary:</strong> ${job.salary} FCFA</p>
+          <p><strong class="translate" data-en="Description:" data-fr="Description:">Description:</strong> ${job.description}</p>
+          <p><strong class="translate" data-en="Requirements:" data-fr="Exigences:">Requirements:</strong> ${job.requirements.join(", ")}</p>
+          <div class="mt-4 flex gap-2">
+            <a href="apply.html?jobId=${job._id}" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-md translate" data-en="Apply" data-fr="Postuler">Apply</a>
+            <button onclick="saveJob('${job._id}', this)" class="bg-yellow-400 hover:bg-yellow-500 text-white px-4 py-2 rounded-md translate" data-en="Bookmark" data-fr="Favori">Bookmark</button>
+          </div>
+        `;
+        jobList.appendChild(div);
+      });
+
+      applyLanguage();
+    }
+
+    async function saveJob(jobId, btn) {
+      const token = localStorage.getItem("token");
+      if (!token) {
+        alert("You must be logged in to save a job.");
+        return;
+      }
+
+      try {
+        const res = await fetch("http://localhost:5001/api/jobs/save", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+          },
+          body: JSON.stringify({ jobId })
+        });
+
+        const result = await res.json();
+        if (res.ok) {
+          btn.textContent = "✅ Saved";
+          btn.classList.remove("bg-yellow-400");
+          btn.classList.add("bg-green-600");
+        } else {
+          alert(result.msg || "Failed to save job.");
+        }
+      } catch (err) {
+        console.error("Save error:", err);
+        alert("An error occurred while saving the job.");
+      }
+    }
+
+    function applyLanguage() {
+      const lang = localStorage.getItem("lang") || "en";
+      languageSelect.value = lang;
+      document.querySelectorAll(".translate").forEach(el => {
+        if (el.dataset[lang]) {
+          el.textContent = el.dataset[lang];
+        }
+      });
+    }
+
+    languageSelect.addEventListener("change", () => {
+      const selected = languageSelect.value;
+      localStorage.setItem("lang", selected);
+      applyLanguage();
+    });
+
+    toggleDark.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+      localStorage.setItem("darkMode", document.body.classList.contains("dark-mode"));
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if (localStorage.getItem("darkMode") === "true") {
+        document.body.classList.add("dark-mode");
+      }
+      applyLanguage();
+      fetchAndRenderJobs();
+    });
+  </script>
+</body>
+</html>

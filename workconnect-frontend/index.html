@@ -1,0 +1,870 @@
+<!-- Updated WorkConnect CM with Language Toggle -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WorkConnect CM</title>
+    <link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* Dark mode styles */
+      body.dark-mode {
+        /* Use a dark gradient or solid dark background for the page */
+        background-image: none;
+        background-color: #1f2937; /* dark navy background */
+        color: #f9fafb; /* light text */
+      }
+      /* Dark mode container backgrounds */
+      body.dark-mode nav,
+      body.dark-mode footer,
+      body.dark-mode header,
+      body.dark-mode section.bg-white,
+      body.dark-mode section.bg-gray-50 {
+        background-color: #2d3748 !important;
+        color: #f9fafb !important;
+      }
+      /* Dark mode for primary purple sections */
+      body.dark-mode section.bg-purple-700 {
+        background-color: #4b298f !important;
+      }
+      /* Dark mode card backgrounds */
+      body.dark-mode .bg-white,
+      body.dark-mode .bg-gray-100,
+      body.dark-mode .bg-purple-50 {
+        background-color: #2d3748 !important;
+        color: #f9fafb !important;
+      }
+      /* Dark mode text colors for gray text */
+      body.dark-mode .text-gray-800,
+      body.dark-mode .text-gray-700,
+      body.dark-mode .text-gray-600,
+      body.dark-mode .text-gray-500 {
+        color: #a0aec0 !important;
+      }
+      /* Dark mode links */
+      body.dark-mode a {
+        color: #a78bfa;
+      }
+      body.dark-mode a:hover {
+        color: #d6bcfa;
+      }
+    </style>
+  </head>
+  <!-- The initial language is English; see the script at the bottom for translations -->
+  <body class="bg-gradient-to-b from-purple-700 via-purple-600 to-purple-500 text-purple-800 font-sans">
+  <!-- Hero Section -->
+    <!-- Responsive Navbar with Hamburger Menu -->
+<header class="bg-blue-900 text-white px-6 py-4 flex justify-between items-center">
+  <div class="text-xl font-bold">WorkConnect CM</div>
+
+  <!-- Hamburger Button -->
+  <button id="menuBtn" class="md:hidden focus:outline-none">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2"
+         viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path stroke-linecap="round" stroke-linejoin="round"
+            d="M4 6h16M4 12h16M4 18h16"></path>
+    </svg>
+  </button>
+
+
+
+
+<!-- Navigation Bar -->
+    <nav class="bg-white shadow-md p-4 flex justify-end items-center sticky top-0 z-50">
+      <div class="space-x-4 text-sm font-medium">
+        <!-- Language toggle button. The text will update to show the alternative language. -->
+        <button id="languageToggleButton" onclick="toggleLanguage()" class="text-sm px-2 py-1 bg-purple-200 rounded hover:bg-purple-300">FR</button>
+        <button onclick="toggleDarkMode()" class="text-sm px-2 py-1 bg-gray-200 rounded hover:bg-gray-300 dark:bg-gray-700 dark:text-white ml-2">🌓</button>
+      </div>
+    </nav>
+
+
+
+
+
+
+
+  <!-- Menu Links -->
+  <nav id="menu" class="hidden md:flex space-x-6">
+    <a href="index.html" class="hover:underline">Home</a>
+    <a href="login.html" class="hover:underline">Login</a>
+    <a href="register.html" class="hover:underline">Register</a>
+  </nav>
+</header>
+
+<!-- Dropdown Menu for Mobile -->
+<div id="mobileMenu" class="md:hidden hidden bg-blue-800 text-white px-6 py-4 space-y-3">
+  <a href="index.html" class="block hover:underline">Home</a>
+  <a href="login.html" class="block hover:underline">Login</a>
+  <a href="register.html" class="block hover:underline">Register</a>
+</div>
+
+<script>
+  // Toggle mobile menu
+  document.getElementById('menuBtn').addEventListener('click', () => {
+    const menu = document.getElementById('mobileMenu');
+    menu.classList.toggle('hidden');
+  });
+</script>
+
+    <section class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white py-20">
+      <!-- Circular Logo Badge + Hero Text Section -->
+      <section class="flex flex-col md:flex-row items-center justify-center space-y-6 md:space-y-0 md:space-x-10 py-10">
+        <div class="max-w-4xl mx-auto text-center px-4">
+          <h1 class="text-4xl md:text-5xl font-bold mb-4" data-i18n="hero_title">Your Career Starts With Us</h1>
+          <p class="text-lg mb-8" data-i18n="hero_subtitle">WorkConnect CM helps connect Cameroonian talent to top opportunities nationwide.</p>
+        </div>
+      </section>
+    </section>
+    <!-- Search Section -->
+    <section class="bg-white py-12 shadow-md">
+      <form class="max-w-6xl mx-auto px-4" id="jobSearchForm">
+        <div class="text-center mb-8">
+          <h2 class="text-2xl font-bold text-gray-800" data-i18n="search_jobs_title">Search for Jobs</h2>
+          <p class="text-gray-500 text-sm" data-i18n="search_jobs_subtitle">Find the right opportunity across Cameroon</p>
+        </div>
+
+        <div class="grid md:grid-cols-4 gap-4 items-center">
+          <!-- Job title -->
+          <input
+            id="title"
+            type="text"
+            placeholder="Job title or keyword"
+            data-i18n="job_title_placeholder"
+            class="col-span-2 md:col-span-1 p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-purple-500"
+          />
+
+          <!-- Location -->
+          <input
+            id="location"
+            type="text"
+            placeholder="Location (e.g. Douala, Yaoundé)"
+            data-i18n="location_placeholder"
+            class="col-span-2 md:col-span-1 p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-purple-500"
+          />
+
+          <!-- Category -->
+          <select
+            class="col-span-2 md:col-span-1 p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-purple-500"
+          >
+            <option value="" data-i18n="all_categories">All Categories</option>
+            <option value="it" data-i18n="category_it">IT &amp; Software</option>
+            <option value="education" data-i18n="category_education">Education</option>
+            <option value="health" data-i18n="category_health">Healthcare</option>
+            <option value="finance" data-i18n="category_finance">Finance</option>
+            <option value="engineering" data-i18n="category_engineering">Engineering</option>
+            <option value="others" data-i18n="category_others">Others</option>
+          </select>
+
+          <!-- Search button -->
+          <button
+            class="col-span-2 md:col-span-1 bg-purple-700 hover:bg-purple-800 text-white py-3 px-6 rounded font-semibold"
+            data-i18n="search_button"
+          >
+            Search
+          </button>
+        </div>
+        <!-- Advanced Filters -->
+        <div class="grid md:grid-cols-3 gap-4 mt-4">
+          <!-- Job Type -->
+          <select
+            class="p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-purple-500"
+          >
+            <option value="" data-i18n="job_type_all">All Types</option>
+            <option value="fulltime" data-i18n="job_type_full_time">Full-time</option>
+            <option value="parttime" data-i18n="job_type_part_time">Part-time</option>
+            <option value="contract" data-i18n="job_type_contract">Contract</option>
+            <option value="internship" data-i18n="job_type_internship">Internship</option>
+            <option value="freelance" data-i18n="job_type_freelance">Freelance</option>
+          </select>
+          <!-- Experience Level -->
+          <select
+            class="p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-purple-500"
+          >
+            <option value="" data-i18n="experience_level_all">All Levels</option>
+            <option value="entry" data-i18n="experience_level_entry">Entry Level</option>
+            <option value="mid" data-i18n="experience_level_mid">Mid Level</option>
+            <option value="senior" data-i18n="experience_level_senior">Senior Level</option>
+          </select>
+          <!-- Badge Filter -->
+          <select
+            class="p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-purple-500"
+          >
+            <option value="" data-i18n="badge_filter_any">Any Badge</option>
+            <option value="urgent" data-i18n="badge_filter_urgent">Urgent</option>
+            <option value="remote" data-i18n="badge_filter_remote">Remote</option>
+            <option value="new" data-i18n="badge_filter_new">New</option>
+          </select>
+        </div>
+      </form>
+
+      <div id="search-results" class="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+
+      </div>
+    </section>
+
+    <!-- Popular Job Roles Section -->
+    <section class="py-10 px-4 bg-white">
+      <h2 class="text-2xl font-bold text-center text-purple-800 mb-6" data-i18n="popular_job_roles">Popular Job Roles</h2>
+      <div class="flex flex-wrap justify-center gap-2 text-sm font-semibold">
+        <!-- These buttons describe roles. They can remain untranslated or be adapted later. -->
+        <button onclick="findSimilarRoles('Full Stack Developer')" class="flex items-center gap-1 px-3 py-1 bg-purple-100 text-purple-800 rounded-full border border-purple-300 hover:bg-purple-200 transition text-xs">
+          💻 Full Stack Developer
+        </button>
+        <button onclick="findSimilarRoles('Back-end Developer')" class="flex items-center gap-1 px-3 py-1 bg-purple-100 text-purple-800 rounded-full border border-purple-300 hover:bg-purple-200 transition text-xs">
+          🖥️ Back-end Developer
+        </button>
+        <button onclick="findSimilarRoles('Graphic Designer')" class="flex items-center gap-1 px-3 py-1 bg-purple-100 text-purple-800 rounded-full border border-purple-300 hover:bg-purple-200 transition text-xs">
+          🎨 Graphic Designer
+        </button>
+        <button onclick="findSimilarRoles('Senior Accountant')" class="flex items-center gap-1 px-3 py-1 bg-purple-100 text-purple-800 rounded-full border border-purple-300 hover:bg-purple-200 transition text-xs">
+          📊 Senior Accountant
+        </button>
+        <button onclick="findSimilarRoles('UI Designer')" class="flex items-center gap-1 px-3 py-1 bg-purple-100 text-purple-800 rounded-full border border-purple-300 hover:bg-purple-200 transition text-xs">
+          🧠 UI Designer
+        </button>
+        <button onclick="findSimilarRoles('Employer Branding Associate')" class="flex items-center gap-1 px-3 py-1 bg-purple-100 text-purple-800 rounded-full border border-purple-300 hover:bg-purple-200 transition text-xs">
+          📣 Employer Branding
+        </button>
+        <button onclick="findSimilarRoles('Lead DevOps Engineer')" class="flex items-center gap-1 px-3 py-1 bg-purple-100 text-purple-800 rounded-full border border-purple-300 hover:bg-purple-200 transition text-xs">
+          🔧 Lead DevOps Engineer
+        </button>
+        <button onclick="findSimilarRoles('Healthcare Worker')" class="flex items-center gap-1 px-3 py-1 bg-purple-100 text-purple-800 rounded-full border border-purple-300 hover:bg-purple-200 transition text-xs">
+          🏥 Healthcare Worker
+        </button>
+        <button onclick="findSimilarRoles('Education Trainer')" class="flex items-center gap-1 px-3 py-1 bg-purple-100 text-purple-800 rounded-full border border-purple-300 hover:bg-purple-200 transition text-xs">
+          📚 Education Trainer
+        </button>
+        <button onclick="findSimilarRoles('HR Manager')" class="flex items-center gap-1 px-3 py-1 bg-purple-100 text-purple-800 rounded-full border border-purple-300 hover:bg-purple-200 transition text-xs">
+          🧑‍💼 HR Manager
+        </button>
+      </div>
+    </section>
+
+     <!-- Latest Job Offers -->
+    <section class="py-10 px-6 bg-white">
+     <h2 class="text-2xl font-semibold text-center text-gray-800 mb-6">Latest Job Offers</h2>
+     <div id="jobCardsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+     <!-- Job cards will be inserted here dynamically -->
+  </div>
+    </section>
+
+    <!-- Job Categories Section -->
+    <section class="bg-white py-12">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2 class="text-2xl font-bold text-gray-800 mb-8 text-center" data-i18n="explore_by_category">Explore by Category</h2>
+
+        <!-- Example Category Buttons in index.html -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
+         <button class="category-btn bg-purple-100 px-4 py-2 rounded" data-category="Information Technology">Information Technology</button>
+         <button class="category-btn bg-orange-100 px-4 py-2 rounded" data-category="Accounting">Accounting</button>
+         <button class="category-btn bg-blue-100 px-4 py-2 rounded" data-category="Education">Education</button>
+         <button class="category-btn bg-green-100 px-4 py-2 rounded" data-category="Healthcare">Healthcare</button>
+         <button class="category-btn bg-pink-100 px-4 py-2 rounded" data-category="Marketing">Marketing</button>
+         <button class="category-btn bg-red-100 px-4 py-2 rounded" data-category="Sales">Sales</button>
+         <button class="category-btn bg-cyan-100 px-4 py-2 rounded" data-category="Customer Service">Customer Service</button>
+         <button class="category-btn bg-teal-100 px-4 py-2 rounded" data-category="Logistics">Logistics</button>
+      </div>
+      </div>
+    </section>
+    <!-- Featured Employers Section -->
+    <!-- Top Employers Hiring Now -->
+<section class="bg-blue-100 py-10 px-4">
+  <h2 class="text-2xl font-bold mb-6 text-center">Top Employers Hiring Now</h2>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+    <a href="jobs.html?company=MTN Cameroon" class="bg-white border p-4 rounded shadow hover:bg-blue-100">MTN Cameroon</a>
+    <a href="jobs.html?company=Total Energies" class="bg-white border p-4 rounded shadow hover:bg-blue-100">Total Energies</a>
+    <a href="jobs.html?company=Guinness Cameroon" class="bg-white border p-4 rounded shadow hover:bg-blue-100">Guinness Cameroon</a>
+    <a href="jobs.html?company=Orange Cameroon" class="bg-white border p-4 rounded shadow hover:bg-blue-100">Orange Cameroon</a>
+    <a href="jobs.html?company=Ecobank" class="bg-white border p-4 rounded shadow hover:bg-blue-100">Ecobank</a>
+    <a href="jobs.html?company=Jumia Cameroon" class="bg-white border p-4 rounded shadow hover:bg-blue-100">Jumia Cameroon</a>
+    <a href="jobs.html?company=Nexttel" class="bg-white border p-4 rounded shadow hover:bg-blue-100">Nexttel</a>
+    <a href="jobs.html?company=Camair-Co" class="bg-white border p-4 rounded shadow hover:bg-blue-100">Camair-Co</a>
+  </div>
+</section>
+
+
+    <!-- Navigation Bar -->
+    <nav class="bg-white shadow-md p-4 flex justify-end items-center sticky top-0 z-50">
+      <div class="space-x-4 text-sm font-medium">
+        <!-- Language toggle button. The text will update to show the alternative language. -->
+        <button id="languageToggleButton" onclick="toggleLanguage()" class="text-sm px-2 py-1 bg-purple-200 rounded hover:bg-purple-300">FR</button>
+        <button onclick="toggleDarkMode()" class="text-sm px-2 py-1 bg-gray-200 rounded hover:bg-gray-300 dark:bg-gray-700 dark:text-white ml-2">🌓</button>
+      </div>
+    </nav>
+
+    <!-- Logo & Header -->
+    <header class="bg-white py-10 flex flex-col items-center shadow-sm">
+      <img src="logo.png" alt="WorkConnect CM Logo" class="w-24 h-24 rounded-xl shadow-lg mb-4" />
+      <div class="text-center">
+        <h1 class="text-3xl font-bold" data-i18n="workconnect_cm">WorkConnect CM</h1>
+        <p class="text-lg" data-i18n="connecting_tagline">Connecting Employers &amp; Job Seekers in Cameroon</p>
+      </div>
+    </header>
+    <div class="space-x-4 flex items-center">
+      <!-- Upload CV Button (Icon only) -->
+      <a href="#" class="flex items-center bg-purple-100 text-purple-700 font-semibold px-4 py-1 rounded-full hover:bg-purple-200 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1M12 12V4m0 0l-4 4m4-4l4 4" />
+        </svg>
+      </a>
+    </div>
+
+    <main class="px-4 py-8 space-y-16">
+      <!-- Hero Banner Section -->
+      <section class="text-center">
+        <img src="hero-banner.png" alt="Hero Banner" class="mx-auto max-w-md mb-4 rounded-xl shadow-md" />
+        <h1 class="text-4xl font-bold text-white" data-i18n="hero2_title">Find Your Dream Job in Cameroon</h1>
+        <p class="text-white mt-2" data-i18n="hero2_subtitle">Connecting job seekers with top employers across Cameroon.</p>
+        <a href="#job-listings" class="inline-block mt-4 bg-white text-purple-600 font-semibold px-6 py-2 rounded hover:bg-gray-100" data-i18n="browse_jobs">
+          Browse Jobs
+        </a>
+      </section>
+    </main>
+
+    <!-- Modals -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden">
+      <div class="bg-white p-6 rounded-lg w-full max-w-sm">
+        <span class="text-gray-500 cursor-pointer float-right" onclick="closeModal('loginModal')">&times;</span>
+        <h2 class="text-xl font-bold mb-4" data-i18n="login">Login</h2>
+        <input type="text" id="loginEmail" placeholder="Email" required class="w-full p-2 border rounded mb-2" />
+        <input type="password" id="loginPassword" placeholder="Password" required class="w-full p-2 border rounded mb-4" />
+        <button onclick="handleLogin()" class="w-full bg-purple-600 text-white py-2 rounded hover:bg-purple-700" data-i18n="login">Login</button>
+      </div>
+    </div>
+
+    <div class="text-center mt-8">
+       <a href="testimonials.html" class="inline-block bg-white text-blue-800 px-4 py-2 rounded shadow hover:bg-blue-100">View Testimonials</a>
+        
+      </a>
+    </div>
+
+    <div id="registerModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden">
+      <div class="bg-white p-6 rounded-lg w-full max-w-sm">
+        <span class="text-gray-500 cursor-pointer float-right" onclick="closeModal('registerModal')">&times;</span>
+        <h2 class="text-xl font-bold mb-4" data-i18n="register">Register</h2>
+        <input type="text" id="registerName" placeholder="Full Name" required class="w-full p-2 border rounded mb-2" />
+        <input type="email" id="registerEmail" placeholder="Email" required class="w-full p-2 border rounded mb-2" />
+        <input type="password" id="registerPassword" placeholder="Password" required class="w-full p-2 border rounded mb-4" />
+        <button onclick="handleRegister()" class="w-full bg-purple-600 text-white py-2 rounded hover:bg-purple-700" data-i18n="register">Register</button>
+      </div>
+    </div>
+
+    <!-- Call to Action (CTA) Section -->
+    <section class="bg-purple-700 text-white py-12">
+      <div class="max-w-4xl mx-auto text-center px-6">
+        <h2 class="text-3xl font-bold mb-4" data-i18n="ready_take_next_step">Ready to take the next step?</h2>
+        <p class="mb-6 text-lg" data-i18n="join_thousands">Join thousands of Cameroonians finding better jobs and hiring faster through WorkConnect CM.</p>
+      </div>
+    </section>
+    <!-- Newsletter Subscription Section -->
+    <section class="bg-white py-12">
+      <div class="max-w-3xl mx-auto text-center px-4">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4" data-i18n="stay_updated">Stay Updated</h2>
+        <p class="text-gray-600 mb-6" data-i18n="get_job_alerts">Get job alerts, hiring news, and platform updates directly to your inbox.</p>
+
+        <form class="flex flex-col sm:flex-row gap-4 justify-center">
+          <input
+            type="email"
+            placeholder="Enter your email"
+            class="w-full sm:w-2/3 px-4 py-2 border border-gray-300 rounded focus:outline-none"
+            required
+          />
+          <button
+            type="submit"
+            class="bg-purple-700 text-white px-6 py-2 rounded hover:bg-purple-800 transition"
+            data-i18n="subscribe"
+          >
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Trusted by Companies Section -->
+    <section class="bg-gray-50 py-10 px-4 mt-12">
+      <h2 class="text-center text-purple-700 font-bold text-xl mb-6">Trusted by Companies Across Cameroon</h2>
+      <div class="flex flex-wrap items-center justify-center gap-6 opacity-80">
+        <img src="images/logo1.png" alt="Company 1" class="h-12" />
+        <img src="images/logo2.png" alt="Company 2" class="h-12" />
+        <img src="images/logo3.png" alt="Company 3" class="h-12" />
+        <img src="images/logo4.png" alt="Company 4" class="h-12" />
+        <img src="images/logo5.png" alt="Company 5" class="h-12" />
+      </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-10 pb-6 mt-16">
+      <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-5 gap-8 text-sm">
+        <!-- Column 1: Logo & Info -->
+        <div>
+          <img src="logo.png" alt="WorkConnect CM Logo" class="w-16 h-16 mb-2 rounded shadow-lg" />
+          <p class="text-gray-300">
+            WorkConnect CM is your trusted partner for job search and hiring in Cameroon.
+            Empowering careers, enabling growth.
+          </p>
+        </div>
+
+        <!-- Column 2: About -->
+        <div>
+          <h3 class="font-bold mb-3 text-purple-400" data-i18n="about_us">About Us</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="our-story.html" class="hover:underline" data-i18n="our_story">Our Story</a></li>
+            <li><a href="careers.html" class="hover:underline" data-i18n="careers">Careers</a></li>
+            <li><a href="team.html" class="hover:underline" data-i18n="team">Team</a></li>
+            <li><a href="press.html" class="hover:underline" data-i18n="press">Press</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Services -->
+        <div>
+          <h3 class="font-bold mb-3 text-purple-400" data-i18n="services">Services</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="#" class="hover:underline" data-i18n="find_jobs">Find Jobs</a></li>
+            <li><a href="#" class="hover:underline" data-i18n="post_a_job">Post a Job</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Contact -->
+        <div>
+          <h3 class="font-bold mb-3 text-purple-400" data-i18n="contact">Contact</h3>
+          <p class="text-gray-400"><span data-i18n="email">Email</span>: info@workconnect.cm</p>
+          <p class="text-gray-400"><span data-i18n="phone">Phone</span>: +237 6XX XXX XXX</p>
+          <p class="text-gray-400"><span data-i18n="location">Location</span>: Yaoundé, Cameroon</p>
+        </div>
+
+        <!-- Column 5: Social Media -->
+        <div>
+          <h3 class="font-bold mb-3 text-purple-400" data-i18n="follow_us">Follow Us</h3>
+          <div class="flex space-x-4 mt-2">
+            <a href="#" class="hover:text-purple-300"><i class="fab fa-instagram"></i> Instagram</a>
+            <a href="#" class="hover:text-purple-300"><i class="fab fa-tiktok"></i> Tiktok</a>
+            <a href="#" class="hover:text-purple-300"><i class="fab fa-facebook"></i> Facebook</a>
+            <a href="#" class="hover:text-purple-300"><i class="fab fa-twitter"></i> Twitter</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Line -->
+      <div class="mt-10 border-t border-gray-700 pt-4 text-center text-gray-500 text-xs" data-i18n="copyright">
+        &copy; 2025 WorkConnect CM. All rights reserved.
+      </div>
+    </footer>
+
+    <!-- Chat Button -->
+    <a href="chat.html" class="fixed bottom-6 right-6 bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-full shadow-lg z-50">
+       💬Chat 
+    </a>
+
+    <!-- Language and Translation Script -->
+    <script>
+      /**
+       * Translation dictionary for English and French.
+       * Each key corresponds to a data-i18n attribute in the HTML.
+       */
+      const translations = {
+        en: {
+          hero_title: "Your Career Starts With Us",
+          hero_subtitle: "WorkConnect CM helps connect Cameroonian talent to top opportunities nationwide.",
+          find_jobs: "Find Jobs",
+          post_job: "Post a Job",
+          search_jobs_title: "Search for Jobs",
+          search_jobs_subtitle: "Find the right opportunity across Cameroon",
+          job_title_placeholder: "Job title or keyword",
+          location_placeholder: "Location (e.g. Douala, Yaoundé)",
+          all_categories: "All Categories",
+          category_it: "IT & Software",
+          category_education: "Education",
+          category_health: "Healthcare",
+          category_finance: "Finance",
+          category_engineering: "Engineering",
+          category_others: "Others",
+          search_button: "Search",
+          popular_job_roles: "Popular Job Roles",
+          latest_job_offers: "Latest Job Offers",
+          frontend_developer: "Frontend Developer",
+          marketing_specialist: "Marketing Specialist",
+          nurse_practitioner: "Nurse Practitioner",
+          apply_now: "Apply Now",
+          explore_by_category: "Explore by Category",
+          category_information_technology: "Information Technology",
+          category_accounting: "Accounting",
+          category_education: "Education",
+          category_healthcare: "Healthcare",
+          category_marketing: "Marketing",
+          category_sales: "Sales",
+          category_customer_service: "Customer Service",
+          category_logistics: "Logistics",
+          top_employers_hiring_now: "Top Employers Hiring Now",
+          home: "Home",
+        
+          workconnect_cm: "WorkConnect CM",
+          connecting_tagline: "Connecting Employers & Job Seekers in Cameroon",
+          hero2_title: "Find Your Dream Job in Cameroon",
+          hero2_subtitle: "Connecting job seekers with top employers across Cameroon.",
+          ready_take_next_step: "Ready to take the next step?",
+          join_thousands: "Join thousands of Cameroonians finding better jobs and hiring faster through WorkConnect CM.",
+          create_account: "Create Account",
+          upload_your_cv: "Upload Your CV",
+          stay_updated: "Stay Updated",
+          get_job_alerts: "Get job alerts, hiring news, and platform updates directly to your inbox.",
+          subscribe: "Subscribe",
+        
+          job_search_checklist_description: "Follow a simple checklist to stay organized during your job search.",
+          about_us: "About Us",
+          our_story: "Our Story",
+          careers: "Careers",
+          team: "Team",
+          press: "Press",
+          services: "Services",
+          post_a_job: "Post a Job",
+          contact: "Contact",
+          email: "Email",
+          phone: "Phone",
+          location: "Location",
+          follow_us: "Follow Us",
+          copyright: "© 2025 WorkConnect CM. All rights reserved.",
+          urgent: "Urgent",
+          remote: "Remote",
+          new: "New",
+          job_type_all: "All Types",
+          job_type_full_time: "Full-time",
+          job_type_part_time: "Part-time",
+          job_type_contract: "Contract",
+          job_type_internship: "Internship",
+          job_type_freelance: "Freelance",
+          experience_level_all: "All Levels",
+          experience_level_entry: "Entry Level",
+          experience_level_mid: "Mid Level",
+          experience_level_senior: "Senior Level",
+          badge_filter_any: "Any Badge",
+          badge_filter_urgent: "Urgent",
+          badge_filter_remote: "Remote",
+          badge_filter_new: "New"
+        },
+        fr: {
+          hero_title: "Votre carrière commence avec nous",
+          hero_subtitle: "WorkConnect CM aide à connecter les talents camerounais aux meilleures opportunités à l'échelle nationale.",
+          find_jobs: "Trouver un emploi",
+          post_job: "Publier une offre",
+          search_jobs_title: "Rechercher des emplois",
+          search_jobs_subtitle: "Trouvez la bonne opportunité à travers le Cameroun",
+          job_title_placeholder: "Titre du poste ou mot-clé",
+          location_placeholder: "Lieu (ex. Douala, Yaoundé)",
+          all_categories: "Toutes les catégories",
+          category_it: "Informatique & Logiciel",
+          category_education: "Éducation",
+          category_health: "Santé",
+          category_finance: "Finance",
+          category_engineering: "Ingénierie",
+          category_others: "Autres",
+          search_button: "Rechercher",
+          popular_job_roles: "Rôles de poste populaires",
+          latest_job_offers: "Dernières offres d'emploi",
+          frontend_developer: "Développeur Frontend",
+          marketing_specialist: "Spécialiste marketing",
+          nurse_practitioner: "Infirmier praticien",
+          apply_now: "Postuler maintenant",
+          explore_by_category: "Explorer par catégorie",
+          category_information_technology: "Technologies de l'information",
+          category_accounting: "Comptabilité",
+          category_education: "Éducation",
+          category_healthcare: "Santé",
+          category_marketing: "Marketing",
+          category_sales: "Ventes",
+          category_customer_service: "Service client",
+          category_logistics: "Logistique",
+          top_employers_hiring_now: "Principaux employeurs recrutant maintenant",
+          home: "Accueil",
+          browse_jobs: "Parcourir les emplois",
+          employers: "Employeurs",
+          upload_cv: "Télécharger le CV",
+          login: "Se connecter",
+          register: "S'inscrire",
+          workconnect_cm: "WorkConnect CM",
+          connecting_tagline: "Relier les employeurs et les chercheurs d'emploi au Cameroun",
+          hero2_title: "Trouvez votre emploi de rêve au Cameroun",
+          hero2_subtitle: "Connecting job seekers with top employers across Cameroon.",
+          ready_take_next_step: "Prêt à franchir la prochaine étape?",
+          join_thousands: "Rejoignez des milliers de Camerounais qui trouvent de meilleurs emplois et recrutent plus rapidement grâce à WorkConnect CM.",
+          create_account: "Créer un compte",
+          upload_your_cv: "Téléchargez votre CV",
+          stay_updated: "Restez informé",
+          get_job_alerts: "Recevez des alertes d'emploi, des nouvelles sur les recrutements et des mises à jour de la plateforme directement dans votre boîte de réception.",
+          subscribe: "S'abonner",
+          career_advice: "Conseils & astuces pour la carrière",
+          how_to_write_cv: "Comment rédiger un CV qui se démarque",
+          cv_tips: "Conseils pour structurer votre CV, mettre en avant vos atouts et impressionner les employeurs au Cameroun.",
+          read_more: "Lire la suite →",
+          top_interview_questions: "Questions d'entretien les plus courantes et comment y répondre",
+          interview_tips: "Préparez-vous pour votre prochain entretien avec des questions courantes et des réponses adaptées aux entreprises camerounaises.",
+          best_jobs_recent_graduates: "Meilleurs emplois pour les diplômés récents en 2024/2025",
+          explore_high_demand_careers: "Explorez des voies professionnelles très demandées pour les nouveaux diplômés au Cameroun cette année.",
+          career_resources: "Ressources pour la carrière des chercheurs d'emploi",
+          modern_cv_templates: "Modèles de CV modernes",
+          download_cv_template: "Téléchargez des modèles de CV professionnels pour vous faire remarquer par les employeurs.",
+          download_pdf: "Télécharger le PDF",
+          cover_letter_examples: "Exemples de lettres de motivation",
+          cover_letter_description: "Découvrez comment rédiger des lettres de motivation percutantes adaptées aux employeurs camerounais.",
+          interview_preparation_guide: "Guide de préparation aux entretiens",
+          interview_preparation_description: "Préparez-vous aux entretiens d'embauche avec des questions courantes et des réponses.",
+          salary_expectations: "Expectations salariales au Cameroun",
+          salary_expectations_description: "Comprenez les fourchettes de salaires selon les secteurs pour mieux négocier.",
+          labour_law: "Aperçu du droit du travail au Cameroun",
+          labour_law_description: "Connaissez vos droits et responsabilités en tant qu'employé ou employeur.",
+          job_search_checklist: "Liste de vérification pour la recherche d'emploi",
+          job_search_checklist_description: "Suivez une simple liste de contrôle pour rester organisé pendant votre recherche d'emploi.",
+          about_us: "À propos de nous",
+          our_story: "Notre histoire",
+          careers: "Carrières",
+          team: "Équipe",
+          press: "Presse",
+          services: "Services",
+          post_a_job: "Publier une offre",
+          contact: "Contact",
+          email: "Email",
+          phone: "Téléphone",
+          location: "Lieu",
+          follow_us: "Suivez-nous",
+          copyright: "© 2025 WorkConnect CM. Tous droits réservés.",
+          urgent: "Urgent",
+          remote: "À distance",
+          new: "Nouveau",
+          job_type_all: "Tous les types",
+          job_type_full_time: "Temps plein",
+          job_type_part_time: "Temps partiel",
+          job_type_contract: "Contrat",
+          job_type_internship: "Stage",
+          job_type_freelance: "Indépendant",
+          experience_level_all: "Tous les niveaux",
+          experience_level_entry: "Débutant",
+          experience_level_mid: "Intermédiaire",
+          experience_level_senior: "Sénior",
+          badge_filter_any: "Tous les badges",
+          badge_filter_urgent: "Urgent",
+          badge_filter_remote: "À distance",
+          badge_filter_new: "Nouveau"
+        }
+      };
+
+      // The current selected language. Defaults to English.
+      let currentLang = "en";
+
+      /**
+       * Apply the translations to all elements with a data-i18n attribute.
+       *
+       * @param {string} lang The language code to apply.
+       */
+      function setLanguage(lang) {
+        currentLang = lang;
+        // Update text for general elements and placeholder for inputs/select/options
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (!key) return;
+          const translation = translations[lang] && translations[lang][key];
+          if (!translation) return;
+
+          // For input elements, update placeholder text instead of inner text
+          if (el.tagName === "INPUT") {
+            el.placeholder = translation;
+          } else if (el.tagName === "OPTION") {
+            el.textContent = translation;
+          } else {
+            el.textContent = translation;
+          }
+        });
+
+        // Update the language toggle button to show the alternative language (e.g., show "FR" when EN is active)
+        const toggleBtn = document.getElementById("languageToggleButton");
+        if (toggleBtn) {
+          toggleBtn.textContent = lang === "en" ? "FR" : "EN";
+        }
+      }
+
+      /**
+       * Toggle between English and French languages.
+       */
+      function toggleLanguage() {
+        const newLang = currentLang === "en" ? "fr" : "en";
+        setLanguage(newLang);
+      }
+
+      // Initialize translation on DOM content loaded
+      document.addEventListener("DOMContentLoaded", () => {
+        setLanguage(currentLang);
+      });
+    </script>
+
+    <!-- Dark mode toggle functionality -->
+    <script>
+      /**
+       * Toggle dark mode on the page. This function adds or removes the 'dark-mode'
+       * class on the <body> element. The dark mode styles are defined in the CSS
+       * section at the top of this file.
+       */
+      function toggleDarkMode() {
+        document.body.classList.toggle("dark-mode");
+      }
+    </script>
+
+    <!-- Existing script functionalities -->
+    <script>
+      function toggleMenu() {
+        const nav = document.getElementById("navMenu");
+        nav.classList.toggle("show");
+      }
+      function openModal(id) {
+        document.getElementById(id).classList.remove("hidden");
+      }
+      function closeModal(id) {
+        document.getElementById(id).classList.add("hidden");
+      }
+    </script>
+    <!-- Include your custom script file if needed -->
+    <script src="script.js"></script>
+
+    <script defer>
+        async function loadJobs() {
+          try {
+            const res = await fetch("http://localhost:5001/api/jobs");
+            const jobs = await res.json();
+
+            const container = document.getElementById("jobCardsContainer");
+            container.innerHTML = "";
+
+            
+            jobs.forEach(job => {
+              const card = document.createElement("div");
+              card.className = "bg-white shadow rounded p-6 border border-gray-100";
+
+              card.innerHTML = `
+                <h3 class="text-lg font-semibold text-indigo-700">${job.title}</h3>
+                <p class="text-sm text-gray-600 mb-2">${job.company} - ${job.location}</p>
+                <div class="mb-2">
+                  ${job.requirements.includes("Remote") ? '<span class="inline-block px-2 py-1 text-xs bg-green-100 text-green-700 rounded-full mr-2">Remote</span>' : ''}
+                  ${job.requirements.includes("Urgent") ? '<span class="inline-block px-2 py-1 text-xs bg-red-100 text-red-700 rounded-full">Urgent</span>' : ''}
+                </div>
+                <p class="text-sm text-gray-700 mb-4">${job.description}</p>
+                <button onclick="window.location.href='apply.html?id=${job._id}'" class="mt-auto bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700"> Apply Now   
+              </button>
+              `;
+
+              container.appendChild(card);
+            });
+          } catch (error) {
+            console.error("Error loading jobs:", error);
+          }
+        }
+        window.addEventListener("DOMContentLoaded", loadJobs);
+</script>
+
+<script>
+  document.getElementById('jobSearchForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    searchJobs();
+  });
+
+  async function searchJobs() {
+  const title = document.getElementById('title').value;
+  const location = document.getElementById('location').value;
+
+  const params = new URLSearchParams();
+  if (title) params.append('title', title);
+  if (location) params.append('location', location);
+
+  try {
+    const response = await fetch(`http://localhost:5001/api/jobs/search?${params.toString()}`);
+    if (!response.ok) throw new Error('Network response was not ok');
+
+    const jobs = await response.json();
+    displayResults(jobs);
+  } catch (error) {
+    console.error('Error fetching jobs:', error);
+    document.getElementById('results').innerHTML = `<p style="color:red;">Error fetching jobs.</p>`;
+  }
+}
+
+function displayResults(jobs) {
+  const resultsDiv = document.getElementById('search-results');
+  resultsDiv.innerHTML = '';
+
+  if (jobs.length === 0) {
+    resultsDiv.innerHTML = '<p class="w-full text-center text-md p-5">No jobs found.</p>';
+    return;
+  }
+
+  jobs.forEach(job => {
+    const jobDiv = document.createElement('div');
+    jobDiv.className = 'bg-white shadow rounded p-6 border border-gray-100';
+    jobDiv.innerHTML = `
+      <h3 class="text-lg font-semibold text-indigo-700">${job.title}</h3>
+      <p class="text-sm text-gray-600 mb-2">${job.company} - ${job.location}</p>
+      <div class="mb-2">
+      ${job.requirements.includes("Remote") ? '<span class="inline-block px-2 py-1 text-xs bg-green-100 text-green-700 rounded-full mr-2">Remote</span>' : ''}
+      ${job.requirements.includes("Urgent") ? '<span class="inline-block px-2 py-1 text-xs bg-red-100 text-red-700 rounded-full">Urgent</span>' : ''}
+      </div>
+      <p class="text-sm text-gray-700 mb-4">${job.description}</p>
+      <button onclick="window.location.href='apply.html?id=${job._id}'" class="mt-auto bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700"> Apply Now  </button>
+    `;
+    resultsDiv.appendChild(jobDiv);
+  });
+}
+</script>
+<!-- Floating Chat Button -->
+<div id="chatWidget">
+  <button id="chatToggleBtn" class="fixed bottom-6 right-6 bg-purple-600 text-white px-4 py-3 rounded-full shadow-lg hover:bg-purple-700 focus:outline-none">
+    💬 Chat
+  </button>
+
+  <!-- Chat Popup -->
+  <div id="chatPopup" class="hidden fixed bottom-20 right-6 bg-white border rounded-xl shadow-lg w-80 max-w-sm">
+    <div class="bg-purple-600 text-white px-4 py-2 rounded-t-xl flex justify-between items-center">
+      <span>Live Support</span>
+      <button onclick="toggleChat()" class="text-white font-bold">×</button>
+    </div>
+    <div class="p-4 max-h-64 overflow-y-auto text-sm text-gray-700">
+      <p><strong>👋 Hello!</strong> How can we help you today?</p>
+      <p class="mt-2 text-gray-500">Leave us a message and we’ll respond soon.</p>
+    </div>
+    <div class="px-4 py-2 border-t">
+      <input type="text" placeholder="Type your message..." class="w-full p-2 text-sm border rounded focus:outline-none" />
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+<script>
+  const chatBtn = document.getElementById('chatToggleBtn');
+  const chatPopup = document.getElementById('chatPopup');
+
+  function toggleChat() {
+    chatPopup.classList.toggle('hidden');
+  }
+
+  chatBtn.addEventListener('click', toggleChat);
+</script>
+
+<script>
+  document.querySelectorAll('.category-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const category = btn.getAttribute('data-category');
+      // Save category to localStorage to pass to jobs.html
+      localStorage.setItem('selectedCategory', category);
+      window.location.href = 'jobs.html';
+    });
+  });
+</script>
+
+  </body>
+</html>

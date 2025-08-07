@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Employer Auth Test</title>
+  <style>
+    body { font-family: Arial; max-width: 500px; margin: 2rem auto; padding: 1rem; border: 1px solid #ccc; }
+    input, button { display: block; margin-bottom: 1rem; width: 100%; padding: 0.5rem; }
+  </style>
+</head>
+<body>
+  <h2>Employer Registration</h2>
+  <input type="text" id="companyName" placeholder="Company Name">
+  <input type="email" id="regEmail" placeholder="Email">
+  <input type="password" id="regPassword" placeholder="Password">
+  <button onclick="registerEmployer()">Register</button>
+
+  <h2>Employer Login</h2>
+  <input type="email" id="loginEmail" placeholder="Email">
+  <input type="password" id="loginPassword" placeholder="Password">
+  <button onclick="loginEmployer()">Login</button>
+
+  <div id="responseBox"></div>
+
+  <script>
+    async function registerEmployer() {
+      const companyName = document.getElementById('companyName').value;
+      const email = document.getElementById('regEmail').value;
+      const password = document.getElementById('regPassword').value;
+
+      const res = await fetch('http://localhost:5000/api/employer/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ companyName, email, password })
+      });
+      const data = await res.json();
+      document.getElementById('responseBox').innerText = JSON.stringify(data, null, 2);
+    }
+
+    async function loginEmployer() {
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+
+      const res = await fetch('http://localhost:5000/api/employer/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await res.json();
+      document.getElementById('responseBox').innerText = JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>

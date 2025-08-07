@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title data-i18n="pageTitle">WorkConnect CM - CV Builder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body.dark-mode {
+      background-color: #1f2937;
+      color: #f9fafb;
+    }
+    body.dark-mode .bg-white {
+      background-color: #2d3748 !important;
+    }
+    body.dark-mode .text-gray-800 {
+      color: #f9fafb !important;
+    }
+    body.dark-mode input, body.dark-mode textarea, body.dark-mode select {
+      background-color: #4a5568;
+      color: #f9fafb;
+      border-color: #718096;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800 p-6">
+  <div class="flex justify-end mb-4 gap-2">
+    <button onclick="toggleDarkMode()" class="bg-gray-800 text-white px-4 py-2 rounded" id="darkModeBtn">🌙</button>
+    <select onchange="setLanguage(this.value)" class="border px-4 py-2 rounded" id="languageSelect">
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+    </select>
+  </div>
+
+  <div class="max-w-6xl mx-auto bg-white rounded-lg shadow p-8">
+    <h1 class="text-3xl font-bold text-center text-blue-800 mb-6" data-i18n="header">📝 Build Your CV</h1>
+
+    <!-- Template Selector -->
+    <div class="mb-6">
+      <label for="templateSelect" class="block font-semibold mb-2 text-lg" data-i18n="chooseTemplate">Choose a CV Template</label>
+      <select id="templateSelect" onchange="loadTemplate()" class="w-full border p-2 rounded">
+        <option value="">-- Select Template --</option>
+        <option value="1">Template 1 - Classic Elegance</option>
+        <option value="2">Template 2 - Sidebar Blue</option>
+        <option value="3">Template 3 - Modern Sidebar</option>
+        <option value="4">Template 4 - Green Sidebar</option>
+        <option value="5">Template 5 - Clean Sidebar</option>
+        <option value="6">Template 6 - Dark & Light</option>
+        <option value="7">Template 7 - Blue Theme</option>
+        <option value="8">Template 8 - Yellow Panel</option>
+        <option value="9">Template 9 - Compact Modern</option>
+        <option value="10">Template 10 - Purple Gradient</option>
+      </select>
+    </div>
+
+    <!-- Input Fields -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+      <div>
+        <label class="block font-semibold" data-i18n="fullName">Full Name</label>
+        <input type="text" id="nameInput" class="w-full border p-2 rounded" oninput="updatePreview()" />
+      </div>
+      <div>
+        <label class="block font-semibold" data-i18n="email">Email</label>
+        <input type="email" id="emailInput" class="w-full border p-2 rounded" oninput="updatePreview()" />
+      </div>
+      <div>
+        <label class="block font-semibold" data-i18n="phone">Phone</label>
+        <input type="text" id="phoneInput" class="w-full border p-2 rounded" oninput="updatePreview()" />
+      </div>
+      <div>
+        <label class="block font-semibold" data-i18n="address">Address</label>
+        <input type="text" id="addressInput" class="w-full border p-2 rounded" oninput="updatePreview()" />
+      </div>
+      <div class="md:col-span-2">
+        <label class="block font-semibold" data-i18n="summary">Professional Summary</label>
+        <textarea id="summaryInput" class="w-full border p-2 rounded" oninput="updatePreview()"></textarea>
+      </div>
+    </div>
+
+    <!-- Live Preview -->
+    <div>
+      <h2 class="text-2xl font-semibold mb-4 text-green-700" data-i18n="preview">👀 Live Preview</h2>
+      <div id="previewArea" class="bg-gray-50 p-6 border rounded min-h-[300px] overflow-auto">
+        <p class="text-gray-500 italic" data-i18n="selectTemplateNote">Select a template above to preview your CV.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleDarkMode() {
+      const body = document.body;
+      body.classList.toggle("dark-mode");
+      localStorage.setItem("darkMode", body.classList.contains("dark-mode") ? "enabled" : "disabled");
+    }
+
+    function setLanguage(lang) {
+      localStorage.setItem("language", lang);
+      applyTranslations(lang);
+    }
+
+    function applyTranslations(lang) {
+      const translations = {
+        en: {
+          pageTitle: "WorkConnect CM - CV Builder",
+          header: "📝 Build Your CV",
+          chooseTemplate: "Choose a CV Template",
+          fullName: "Full Name",
+          email: "Email",
+          phone: "Phone",
+          address: "Address",
+          summary: "Professional Summary",
+          preview: "👀 Live Preview",
+          selectTemplateNote: "Select a template above to preview your CV."
+        },
+        fr: {
+          pageTitle: "WorkConnect CM - Générateur de CV",
+          header: "📝 Créez votre CV",
+          chooseTemplate: "Choisissez un modèle de CV",
+          fullName: "Nom complet",
+          email: "Email",
+          phone: "Téléphone",
+          address: "Adresse",
+          summary: "Résumé professionnel",
+          preview: "👀 Aperçu en direct",
+          selectTemplateNote: "Sélectionnez un modèle ci-dessus pour prévisualiser votre CV."
+        }
+      };
+
+      const selected = translations[lang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (selected[key]) el.innerText = selected[key];
+      });
+
+      document.title = selected.pageTitle;
+    }
+
+    window.onload = () => {
+      // Load language preference
+      const savedLang = localStorage.getItem("language") || "en";
+      document.getElementById("languageSelect").value = savedLang;
+      applyTranslations(savedLang);
+
+      // Load dark mode preference
+      const savedDarkMode = localStorage.getItem("darkMode");
+      if (savedDarkMode === "enabled") {
+        document.body.classList.add("dark-mode");
+      }
+    };
+
+    function updatePreview() {
+      const selected = document.getElementById("templateSelect").value;
+      if (selected) loadTemplate();
+    }
+
+    function loadTemplate() {
+      const template = document.getElementById("templateSelect").value;
+      const name = document.getElementById("nameInput").value || "Your Name";
+      const email = document.getElementById("emailInput").value || "you@example.com";
+      const phone = document.getElementById("phoneInput").value || "123-456-7890";
+      const address = document.getElementById("addressInput").value || "Your Address";
+      const summary = document.getElementById("summaryInput").value || "A short professional summary.";
+      const preview = document.getElementById("previewArea");
+
+      // All your 10 template layouts go here (already inserted in your version, you can reuse the exact switch-case block)
+      let templateHTML = "";
+
+      switch (template) {
+        case "1":
+          templateHTML = `
+            <section class="yellow-section p-6 bg-yellow-300 border-b-4 border-black flex justify-between items-center">
+              <div>
+                <h1 class="text-3xl font-bold">${name}</h1>
+                <p class="text-lg">Managing Director</p>
+                <p class="mt-2">${summary}</p>
+              </div>
+              <img src="https://i.imgur.com/0y0y0y0.png" alt="Profile Picture" class="w-24 h-24 rounded-full border-4 border-white object-cover">
+            </section>
+            <section class="p-6 grid grid-cols-1 md:grid-cols-3 gap-6 bg-white">
+              <div class="md:col-span-2">
+                <h2 class="text-xl font-semibold mb-2">Work Experience</h2>
+                <p class="text-sm">Company Name | 2020–2023</p>
+                <p class="text-sm">${summary}</p>
+              </div>
+              <div>
+                <h2 class="text-xl font-semibold mb-2">Skills</h2>
+                <ul class="list-disc ml-4 text-sm">
+                  <li>Photoshop</li>
+                  <li>Illustrator</li>
+                </ul>
+              </div>
+            </section>
+          `;
+          break;
+
+        case "2":
+          templateHTML = `
+            <div class="flex flex-col md:flex-row min-h-screen">
+              <aside class="w-full md:w-1/3 bg-blue-900 text-white p-6 flex flex-col items-center">
+                <img src="profile.jpg" class="w-24 h-24 rounded-full border-4 border-white mb-4" />
+                <h2 class="text-xl font-semibold mb-1">${name}</h2>
+                <p class="mb-2">Web Developer</p>
+                <p>Email: ${email}</p>
+                <p>Phone: ${phone}</p>
+                <p>Address: ${address}</p>
+              </aside>
+              <main class="flex-1 p-6">
+                <h2 class="text-xl font-bold mb-2">Profile</h2>
+                <p class="text-sm">${summary}</p>
+              </main>
+            </div>
+          `;
+          break;
+
+        case "3":
+          templateHTML = `
+            <div class="flex h-screen">
+              <div class="w-1/3 bg-blue-800 text-white p-6 flex flex-col items-center">
+                <img src="https://via.placeholder.com/120" class="w-28 h-28 rounded-full mb-4 object-cover" />
+                <h1 class="text-2xl font-bold">${name}</h1>
+                <p class="text-sm">${email}</p>
+                <p class="text-sm">${phone}</p>
+                <p class="text-sm">${address}</p>
+              </div>
+              <div class="flex-1 p-6 space-y-6 overflow-y-auto bg-white">
+                <section>
+                  <h2 class="text-xl font-bold text-blue-800">Summary</h2>
+                  <p>${summary}</p>
+                </section>
+              </div>
+            </div>
+          `;
+          break;
+
+         case "4":
+        templateHTML = `
+    <div class="flex text-gray-900 font-serif">
+      <!-- Left Column (Sidebar) -->
+      <aside class="w-1/3 min-h-screen bg-gray-100 p-8 border-r">
+        <div class="text-center mb-6">
+          <img src="https://via.placeholder.com/100" alt="Profile" class="w-24 h-24 rounded-full mx-auto mb-2 border-4 border-yellow-500 object-cover">
+          <h1 class="text-xl font-bold">${name}</h1>
+          <p class="text-sm text-gray-700">${email}</p>
+          <p class="text-sm text-gray-700">${phone}</p>
+          <p class="text-sm text-gray-700 mt-2">${address}</p>
+        </div>
+
+        <div class="mb-6">
+          <h2 class="font-bold text-lg text-yellow-600 mb-2">Languages</h2>
+          <ul class="text-sm list-disc list-inside text-gray-800">
+            <li>English</li>
+            <li>French</li>
+            <li>Duala</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="font-bold text-lg text-yellow-600 mb-2">Certifications</h2>
+          <ul class="text-sm list-disc list-inside text-gray-800">
+            <li>Excel for Finance – Coursera</li>
+            <li>Digital Marketing – Google</li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Right Column (Main Content) -->
+      <main class="flex-1 p-8 space-y-6">
+        <!-- Summary -->
+        <section>
+          <h2 class="text-xl font-bold text-yellow-600 mb-1">Professional Summary</h2>
+          <p class="text-gray-700">${summary}</p>
+        </section>
+
+        <!-- Education -->
+        <section>
+          <h2 class="text-xl font-bold text-yellow-600 mb-1">Education</h2>
+          <div class="mb-3">
+            <h3 class="font-semibold">ESSEC Douala</h3>
+            <p class="text-sm">BSc in Marketing & Communication, 2018 – 2021</p>
+          </div>
+          <div class="mb-3">
+            <h3 class="font-semibold">Lycée Bilingue Bonaberi</h3>
+            <p class="text-sm">GCE A-Level – Commercial Series</p>
+          </div>
+        </section>
+
+        <!-- Work Experience -->
+        <section>
+          <h2 class="text-xl font-bold text-yellow-600 mb-1">Work Experience</h2>
+          <div class="mb-3">
+            <h3 class="font-semibold">Digital Marketing Intern – MTN Cameroon</h3>
+            <p class="text-sm text-gray-600">June – August 2021</p>
+            <ul class="list-disc list-inside text-sm text-gray-700">
+              <li>Assisted in launching digital ad campaigns</li>
+              <li>Managed social media posts and analytics</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Hobbies -->
+        <section>
+          <h2 class="text-xl font-bold text-yellow-600 mb-1">Hobbies</h2>
+          <p class="text-sm">Reading, Blogging, Volunteering, UI Design</p>
+        </section>
+      </main>
+    </div>
+  `;
+  break;
+
+
+        case "5":
+  templateHTML = `
+    <div class="flex min-h-screen bg-gray-100 text-gray-800 font-sans">
+      <!-- Sidebar -->
+      <aside class="w-1/3 bg-black text-white p-6">
+        <div class="text-center mb-6">
+          <img src="https://via.placeholder.com/120" alt="Profile Picture" class="w-28 h-28 rounded-full mx-auto mb-3 object-cover"/>
+          <h1 class="text-xl font-bold">${name}</h1>
+          <p class="text-red-500 font-semibold">Profession</p>
+        </div>
+
+        <div class="mb-6">
+          <h2 class="uppercase text-red-500 font-semibold text-sm mb-2">Contact</h2>
+          <p>Email: ${email}</p>
+          <p>Phone: ${phone}</p>
+          <p>Address: ${address}</p>
+        </div>
+
+        <div>
+          <h2 class="uppercase text-red-500 font-semibold text-sm mb-2">Languages</h2>
+          <ul class="list-disc list-inside text-sm">
+            <li>English - Fluent</li>
+            <li>French - Intermediate</li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="w-2/3 bg-white p-8 space-y-6">
+        <section>
+          <h2 class="border-l-4 border-red-600 pl-2 font-bold text-red-600 text-lg mb-2">Profile Summary</h2>
+          <p>${summary}</p>
+        </section>
+
+        <section>
+          <h2 class="border-l-4 border-red-600 pl-2 font-bold text-red-600 text-lg mb-2">Education</h2>
+          <p class="text-sm">University Name<br>Degree & Field<br>2019–2023</p>
+        </section>
+
+        <section>
+          <h2 class="border-l-4 border-red-600 pl-2 font-bold text-red-600 text-lg mb-2">Work Experience</h2>
+          <p class="text-sm">Company Name<br>Job Title<br>Responsibilities and tasks...</p>
+        </section>
+
+        <section>
+          <h2 class="border-l-4 border-red-600 pl-2 font-bold text-red-600 text-lg mb-2">Internships (if any)</h2>
+          <p class="text-sm">Organization Name<br>Tasks and skills gained...</p>
+        </section>
+
+        <section>
+          <h2 class="border-l-4 border-red-600 pl-2 font-bold text-red-600 text-lg mb-2">Certifications</h2>
+          <p class="text-sm">Certification Name - Year</p>
+        </section>
+      </main>
+    </div>
+  `;
+  break;
+
+
+     case "6":
+  templateHTML = `
+    <div class="max-w-4xl mx-auto bg-white shadow-md rounded p-6 space-y-8 text-gray-700 font-sans">
+      <!-- Profile & Picture -->
+      <div class="flex items-center space-x-6">
+        <div>
+          <img src="${photo}" alt="Profile Picture" class="w-24 h-24 rounded-full object-cover" />
+        </div>
+        <div>
+          <h1 class="text-2xl font-bold">${name}</h1>
+          <p class="text-blue-700 font-semibold">${profession}</p>
+          <p>📧 Email: ${email}</p>
+          <p>📞 Phone: ${phone}</p>
+          <p>📍 Address: ${address}</p>
+        </div>
+      </div>
+
+      <!-- Profile Summary -->
+      <div>
+        <h2 class="text-lg font-bold border-b pb-1 mb-2 text-blue-700">Profile Summary</h2>
+        <p>${summary}</p>
+      </div>
+
+      <!-- Education -->
+      <div>
+        <h2 class="text-lg font-bold border-b pb-1 mb-2 text-blue-700">Education</h2>
+        <p><strong>Primary School:</strong> ${primarySchool} (${primaryYears})</p>
+        <p><strong>Secondary School:</strong> ${secondarySchool} (${secondaryYears})</p>
+        <p><strong>University:</strong> ${universityName}, ${degreeField} (${universityYears})</p>
+      </div>
+
+      <!-- Work Experience -->
+      <div>
+        <h2 class="text-lg font-bold border-b pb-1 mb-2 text-blue-700">Work Experience</h2>
+        <p><strong>${workCompany}</strong> – ${workTitle}</p>
+        <p>${workTasks}</p>
+      </div>
+
+      <!-- Internships -->
+      <div>
+        <h2 class="text-lg font-bold border-b pb-1 mb-2 text-blue-700">Internships</h2>
+        <p><strong>${internshipOrg}</strong></p>
+        <p>${internshipTasks}</p>
+      </div>
+
+      <!-- Certifications -->
+      <div>
+        <h2 class="text-lg font-bold border-b pb-1 mb-2 text-blue-700">Certifications</h2>
+        <p>${certificationName} (${certificationYear})</p>
+      </div>
+    </div>
+  `;
+  break;
+
+
+  case "7":
+  templateHTML = `
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 shadow-lg rounded overflow-hidden text-gray-800 font-sans">
+      <!-- Sidebar -->
+      <div class="bg-teal-500 text-white p-6 text-center space-y-4">
+        <img src="${photo}" alt="Profile" class="w-24 h-24 mx-auto rounded-full object-cover">
+        <h1 class="text-2xl font-bold">${name}</h1>
+        <p class="italic">${profession}</p>
+        <p>📧 ${email}</p>
+        <p>📞 ${phone}</p>
+        <p>📍 ${address}</p>
+      </div>
+
+      <!-- Main Content -->
+      <div class="bg-white p-6 space-y-8 md:col-span-2">
+        <!-- Summary -->
+        <section>
+          <h2 class="text-xl font-bold border-b pb-1 mb-2 text-teal-600">Profile Summary</h2>
+          <p>${summary}</p>
+        </section>
+
+        <!-- Education -->
+        <section>
+          <h2 class="text-xl font-bold border-b pb-1 mb-2 text-teal-600">Education</h2>
+          <p><strong>${universityName}</strong></p>
+          <p>${degreeField} (${educationYears})</p>
+        </section>
+
+        <!-- Work Experience -->
+        <section>
+          <h2 class="text-xl font-bold border-b pb-1 mb-2 text-teal-600">Work Experience</h2>
+          <p><strong>${workCompany}</strong> – ${workTitle}</p>
+          <p>${workTasks}</p>
+        </section>
+
+        <!-- Certifications -->
+        <section>
+          <h2 class="text-xl font-bold border-b pb-1 mb-2 text-teal-600">Certifications</h2>
+          <p>${certificationName} (${certificationYear})</p>
+        </section>
+      </div>
+    </div>
+  `;
+  break;
+
+case "8":
+  templateHTML = `
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 min-h-screen font-sans text-gray-800">
+      <!-- Left Column -->
+      <div class="bg-slate-200 dark:bg-gray-700 p-6 space-y-6">
+        <div class="text-center">
+          <img src="${photo}" alt="Profile" class="w-24 h-24 mx-auto rounded-full object-cover mb-3">
+          <h1 class="text-xl font-bold mt-2">${name}</h1>
+          <p class="italic">${profession}</p>
+        </div>
+        <div class="space-y-2 text-sm">
+          <p>📧 ${email}</p>
+          <p>📞 ${phone}</p>
+          <p>📍 ${address}</p>
+        </div>
+        <div>
+          <h2 class="text-lg font-bold border-b pb-1 text-blue-700">Skills</h2>
+          <p>${skills}</p>
+        </div>
+        <div>
+          <h2 class="text-lg font-bold border-b pb-1 text-blue-700">Certifications</h2>
+          <p>${certificationName} (${certificationYear})</p>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="bg-white dark:bg-gray-800 p-6 space-y-8">
+        <section>
+          <h2 class="text-lg font-bold border-b pb-1 text-blue-700">Profile Summary</h2>
+          <p>${summary}</p>
+        </section>
+        <section>
+          <h2 class="text-lg font-bold border-b pb-1 text-blue-700">Education</h2>
+          <p><strong>${universityName}</strong></p>
+          <p>${degreeField} (${educationYears})</p>
+        </section>
+        <section>
+          <h2 class="text-lg font-bold border-b pb-1 text-blue-700">Work Experience</h2>
+          <p><strong>${workCompany}</strong> – ${workTitle}</p>
+          <p>${workTasks}</p>
+        </section>
+      </div>
+    </div>
+  `;
+  break;
+
+  case "9":
+  templateHTML = `
+    <div class="max-w-6xl mx-auto grid md:grid-cols-3 min-h-screen font-serif text-gray-800 shadow-md">
+      <!-- Sidebar -->
+      <div class="bg-yellow-50 dark:bg-gray-700 p-6 md:col-span-1 space-y-6">
+        <div class="text-center">
+          <img src="${photo}" alt="Profile" class="w-24 h-24 mx-auto rounded-full object-cover mb-3">
+          <h1 class="text-xl font-bold mt-2">${name}</h1>
+          <p class="italic">${profession}</p>
+        </div>
+        <div class="space-y-2 text-sm">
+          <p>📧 ${email}</p>
+          <p>📞 ${phone}</p>
+          <p>📍 ${address}</p>
+        </div>
+        <div>
+          <h2 class="text-lg font-bold border-b pb-1 text-yellow-700">Skills</h2>
+          <p>${skills}</p>
+        </div>
+        <div>
+          <h2 class="text-lg font-bold border-b pb-1 text-yellow-700">Certifications</h2>
+          <p>${certificationName} (${certificationYear})</p>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="bg-white dark:bg-gray-800 p-8 md:col-span-2 space-y-8">
+        <div>
+          <h2 class="text-lg font-bold border-b pb-1 text-yellow-700">Profile Summary</h2>
+          <p>${summary}</p>
+        </div>
+        <div>
+          <h2 class="text-lg font-bold border-b pb-1 text-yellow-700">Education</h2>
+          <p><strong>${universityName}</strong></p>
+          <p>${degreeField} (${educationYears})</p>
+        </div>
+        <div>
+          <h2 class="text-lg font-bold border-b pb-1 text-yellow-700">Work Experience</h2>
+          <p><strong>${workCompany}</strong> – ${workTitle}</p>
+          <p>${workTasks}</p>
+        </div>
+      </div>
+    </div>
+  `;
+  break;
+
+case "10":
+  templateHTML = `
+    <div class="max-w-6xl mx-auto grid md:grid-cols-3 shadow-lg min-h-screen font-sans text-gray-800 dark:text-white">
+      <!-- Left Panel -->
+      <div class="bg-blue-600 text-white p-6 md:col-span-1 space-y-6">
+        <div class="text-center">
+          <img src="${photo}" alt="Profile" class="w-24 h-24 mx-auto rounded-full object-cover mb-3 border-4 border-white">
+          <h1 class="text-xl font-bold mt-3">${name}</h1>
+          <p>${profession}</p>
+        </div>
+        <div>
+          <h2 class="text-lg font-semibold mb-2">Contact</h2>
+          <p>📧 ${email}</p>
+          <p>📞 ${phone}</p>
+          <p>📍 ${address}</p>
+        </div>
+        <div>
+          <h2 class="text-lg font-semibold mb-2">Skills</h2>
+          <p class="text-sm text-white">${skills}</p>
+        </div>
+      </div>
+
+      <!-- Right Panel -->
+      <div class="bg-white dark:bg-gray-800 p-8 md:col-span-2 space-y-10">
+        <!-- Summary -->
+        <div>
+          <h2 class="text-2xl font-bold border-b-2 border-blue-600 pb-1">Profile Summary</h2>
+          <p>${summary}</p>
+        </div>
+
+        <!-- Education -->
+        <div>
+          <h2 class="text-2xl font-bold border-b-2 border-blue-600 pb-1">Education</h2>
+          <p><strong>${universityName}</strong></p>
+          <p>${degreeField} (${educationYears})</p>
+        </div>
+
+        <!-- Work Experience -->
+        <div>
+          <h2 class="text-2xl font-bold border-b-2 border-blue-600 pb-1">Work Experience</h2>
+          <p><strong>${workCompany}</strong> – ${workTitle}</p>
+          <p>${workTasks}</p>
+        </div>
+
+        <!-- Certifications -->
+        <div>
+          <h2 class="text-2xl font-bold border-b-2 border-blue-600 pb-1">Certifications</h2>
+          <p>${certificationName} (${certificationYear})</p>
+        </div>
+      </div>
+    </div>
+  `;
+  break;
+
+  
+  </script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title data-i18n="cv_title">Professional CV - Sidebar Blue</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+    }
+    body.dark-mode {
+      background-color: #1f2937;
+      color: #f9fafb;
+    }
+    .sidebar {
+      background-color: #003366;
+      color: white;
+    }
+    .dark-mode .sidebar {
+      background-color: #1a2533;
+    }
+    .dot {
+      height: 6px;
+      width: 6px;
+      background-color: white;
+      border-radius: 50%;
+      display: inline-block;
+      margin: 2px;
+    }
+    .dark-mode .dot {
+      background-color: #cbd5e1;
+    }
+  </style>
+</head>
+<body class="flex flex-col md:flex-row min-h-screen">
+
+  <!-- Sidebar -->
+  <aside class="sidebar w-full md:w-1/3 p-6 flex flex-col items-center">
+    <img src="profile.jpg" alt="Profile Photo" class="w-32 h-32 rounded-full border-4 border-white mb-4" />
+    <h2 class="text-xl font-semibold mb-1" data-i18n="name">Your Name</h2>
+    <p class="mb-4" data-i18n="title">Web Developer</p>
+    
+    <div class="text-sm">
+      <p><strong data-i18n="phone">Phone:</strong> +123 456 789</p>
+      <p><strong>Email:</strong> you@example.com</p>
+      <p><strong data-i18n="address">Address:</strong> City, Country</p>
+    </div>
+
+    <div class="mt-6 w-full">
+      <h3 class="text-lg font-bold mb-2" data-i18n="languages">Languages</h3>
+      <ul class="text-sm">
+        <li>English ●●●●●</li>
+        <li>French ●●●●○</li>
+      </ul>
+    </div>
+
+    <div class="mt-6 w-full">
+      <h3 class="text-lg font-bold mb-2" data-i18n="skills">Skills</h3>
+      <ul class="text-sm">
+        <li>HTML ●●●●●</li>
+        <li>CSS ●●●●●</li>
+        <li>JavaScript ●●●●○</li>
+      </ul>
+    </div>
+
+    <div class="mt-6 w-full">
+      <h3 class="text-lg font-bold mb-2" data-i18n="hobbies">Hobbies</h3>
+      <p class="text-sm">Music, Sports, Design</p>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-6">
+    <section class="mb-6">
+      <h2 class="text-2xl font-bold mb-2" data-i18n="profile">Profile</h2>
+      <p class="text-sm" data-i18n="profile_text">
+        Enthusiastic and creative developer with a passion for front-end development and UI/UX design.
+      </p>
+    </section>
+
+    <section class="mb-6">
+      <h2 class="text-2xl font-bold mb-2" data-i18n="education">Education</h2>
+      <ul class="text-sm">
+        <li>
+          <strong data-i18n="education_1">BSc in Computer Science</strong> - University of XYZ (2019 - 2022)
+        </li>
+        <li>
+          <strong data-i18n="education_2">High School Diploma</strong> - ABC College (2016 - 2019)
+        </li>
+      </ul>
+    </section>
+
+    <section class="mb-6">
+      <h2 class="text-2xl font-bold mb-2" data-i18n="experience">Work Experience</h2>
+      <ul class="text-sm">
+        <li>
+          <strong>Frontend Developer</strong> - TechCorp (2023 - Present)<br />
+          <span data-i18n="exp_1">
+            Built responsive web apps using React, Tailwind, and Node.js.
+          </span>
+        </li>
+        <li>
+          <strong>Intern Developer</strong> - WebWorks (2022 - 2023)<br />
+          <span data-i18n="exp_2">
+            Assisted in building internal tools for client websites.
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="mb-6">
+      <h2 class="text-2xl font-bold mb-2" data-i18n="certifications">Certifications</h2>
+      <ul class="text-sm">
+        <li>Certified JavaScript Developer - Coursera (2023)</li>
+        <li>UI/UX Design Basics - Google (2022)</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Language Toggle & Dark Mode -->
+  <script>
+    // Translation
+    const translations = {
+      en: {
+        cv_title: "Professional CV - Sidebar Blue",
+        name: "Your Name",
+        title: "Web Developer",
+        phone: "Phone",
+        address: "Address",
+        languages: "Languages",
+        skills: "Skills",
+        hobbies: "Hobbies",
+        profile: "Profile",
+        profile_text: "Enthusiastic and creative developer with a passion for front-end development and UI/UX design.",
+        education: "Education",
+        education_1: "BSc in Computer Science",
+        education_2: "High School Diploma",
+        experience: "Work Experience",
+        exp_1: "Built responsive web apps using React, Tailwind, and Node.js.",
+        exp_2: "Assisted in building internal tools for client websites.",
+        certifications: "Certifications"
+      },
+      fr: {
+        cv_title: "CV Professionnel - Barre Latérale Bleue",
+        name: "Votre Nom",
+        title: "Développeur Web",
+        phone: "Téléphone",
+        address: "Adresse",
+        languages: "Langues",
+        skills: "Compétences",
+        hobbies: "Loisirs",
+        profile: "Profil",
+        profile_text: "Développeur passionné avec un intérêt pour le développement front-end et le design UX/UI.",
+        education: "Éducation",
+        education_1: "Licence en Informatique",
+        education_2: "Baccalauréat",
+        experience: "Expérience Professionnelle",
+        exp_1: "Création de sites web responsives avec React, Tailwind et Node.js.",
+        exp_2: "Assistance dans la création d'outils internes pour les sites clients.",
+        certifications: "Certifications"
+      }
+    };
+
+    const lang = localStorage.getItem("language") || "en";
+    const elems = document.querySelectorAll("[data-i18n]");
+    elems.forEach(el => {
+      const key = el.getAttribute("data-i18n");
+      if (translations[lang] && translations[lang][key]) {
+        el.textContent = translations[lang][key];
+      }
+    });
+
+    // Dark Mode
+    if (localStorage.getItem("darkMode") === "true") {
+      document.body.classList.add("dark-mode");
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employer Portal - WorkConnect CM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 text-gray-800 font-sans">
+    <header class="bg-white shadow p-6 flex flex-col items-center text-center">
+      <img src="..\logo.png" alt="WorkConnect CM Logo" class="w-20 h-20 rounded-lg shadow mb-3" />
+      <h1 class="text-3xl font-bold">Employer Portal</h1>
+      <p class="text-lg text-gray-600">Post Jobs & Manage Applications</p>
+    </header>
+
+    <main class="px-4 py-10 max-w-xl mx-auto space-y-10">
+      <!-- Login Section -->
+      <section class="bg-white p-6 rounded-xl shadow" id="loginSection">
+        <h2 class="text-xl font-semibold mb-4">Login as Employer</h2>
+        <form id="employerLoginForm" class="space-y-4">
+          <input type="email" placeholder="Your Company Email" required class="w-full p-3 border border-gray-300 rounded" />
+          <input type="password" placeholder="Password" required class="w-full p-3 border border-gray-300 rounded" />
+          <button type="submit" class="w-full bg-purple-600 text-white font-semibold py-2 rounded hover:bg-purple-700">Login</button>
+          <p id="loginResponse" class="text-green-600 mt-2 hidden">Login successful!</p>
+        </form>
+      </section>
+
+      <!-- Post Job Form -->
+      <section class="bg-white p-6 rounded-xl shadow hidden" id="postJobSection">
+        <h2 class="text-xl font-semibold mb-4">Post a Job</h2>
+        <form id="employerForm" class="space-y-4">
+          <input type="text" id="jobTitle" placeholder="Job Title" required class="w-full p-3 border border-gray-300 rounded" />
+          <input type="text" id="companyName" placeholder="Company Name" required class="w-full p-3 border border-gray-300 rounded" />
+          <input type="text" id="jobLocation" placeholder="Location" required class="w-full p-3 border border-gray-300 rounded" />
+          <input type="text" id="jobSalary" placeholder="Salary Range (Optional)" class="w-full p-3 border border-gray-300 rounded" />
+          <textarea id="jobDescription" placeholder="Job Description" rows="4" required class="w-full p-3 border border-gray-300 rounded"></textarea>
+          <button type="submit" class="w-full bg-purple-600 text-white font-semibold py-2 rounded hover:bg-purple-700">Submit Job</button>
+          <p id="postResponse" class="text-green-600 mt-2 hidden">Job posted!</p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="text-center text-sm text-gray-500 py-6">
+      <p>© 2025 WorkConnect CM. All rights reserved.</p>
+    </footer>
+
+    <script>
+      document.getElementById("employerLoginForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        document.getElementById("loginResponse").classList.remove("hidden");
+        document.getElementById("postJobSection").classList.remove("hidden");
+        document.getElementById("loginSection").classList.add("hidden");
+      });
+
+      document.getElementById("employerForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        this.reset();
+        const response = document.getElementById("postResponse");
+        response.classList.remove("hidden");
+        setTimeout(() => response.classList.add("hidden"), 4000);
+      });
+    </script>
+  </body>
+</html>

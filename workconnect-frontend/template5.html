@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CV Template 5 - Clean Split</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+    body {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    body.dark-mode {
+      background-color: #1a202c;
+      color: #e2e8f0;
+    }
+
+    .dark-mode .bg-white { background-color: #2d3748 !important; }
+    .dark-mode .text-gray-800 { color: #e2e8f0 !important; }
+    .dark-mode .text-gray-600 { color: #cbd5e0 !important; }
+    .dark-mode input, 
+    .dark-mode textarea {
+      background-color: #4a5568;
+      color: white;
+    }
+
+    .section-title {
+      border-left: 4px solid #e53e3e;
+      padding-left: 8px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body class="flex min-h-screen bg-gray-100 text-gray-800 dark-mode-transition">
+
+  <!-- Sidebar -->
+  <aside class="w-1/3 bg-black text-white p-6">
+    <div class="text-center mb-6">
+      <img id="profilePicPreview" src="https://via.placeholder.com/120" alt="Profile Picture" class="w-28 h-28 rounded-full mx-auto mb-3 object-cover"/>
+      <input type="file" accept="image/*" id="profilePic" class="text-sm w-full mb-2">
+      <h1 class="text-xl font-bold" data-i18n="full_name">Full Name</h1>
+      <p class="text-red-500 font-semibold" data-i18n="profession">Profession</p>
+    </div>
+
+    <div class="mb-6">
+      <h2 class="uppercase text-red-500 font-semibold text-sm mb-2" data-i18n="contact">Contact</h2>
+      <p id="emailField">Email: example@email.com</p>
+      <p id="phoneField">Phone: +123456789</p>
+      <p id="addressField">Address: City, Country</p>
+    </div>
+
+    <div>
+      <h2 class="uppercase text-red-500 font-semibold text-sm mb-2" data-i18n="languages">Languages</h2>
+      <ul class="list-disc list-inside">
+        <li>English - Fluent</li>
+        <li>French - Intermediate</li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="w-2/3 bg-white p-8 space-y-6">
+    <section>
+      <h2 class="section-title text-lg text-red-600" data-i18n="profile_summary">Profile Summary</h2>
+      <textarea class="w-full border p-2 mt-2 rounded" rows="4" placeholder="Write a short summary about yourself..." data-i18n-placeholder="summary_placeholder"></textarea>
+    </section>
+
+    <section>
+      <h2 class="section-title text-lg text-red-600" data-i18n="education">Education</h2>
+
+      <div class="mt-2">
+        <input type="text" class="w-full mb-2 border p-2 rounded" placeholder="University Name" data-i18n-placeholder="university_name">
+        <input type="text" class="w-full mb-2 border p-2 rounded" placeholder="Degree & Field" data-i18n-placeholder="degree_field">
+        <input type="text" class="w-full mb-2 border p-2 rounded" placeholder="Years Attended (e.g., 2019–2023)" data-i18n-placeholder="years_attended">
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title text-lg text-red-600" data-i18n="work_experience">Work Experience</h2>
+
+      <div class="mt-2">
+        <input type="text" class="w-full mb-2 border p-2 rounded" placeholder="Company Name" data-i18n-placeholder="company_name">
+        <input type="text" class="w-full mb-2 border p-2 rounded" placeholder="Job Title" data-i18n-placeholder="job_title">
+        <textarea class="w-full border p-2 rounded" rows="3" placeholder="Job Responsibilities" data-i18n-placeholder="job_responsibilities"></textarea>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title text-lg text-red-600" data-i18n="internships">Internships (if any)</h2>
+
+      <div class="mt-2">
+        <input type="text" class="w-full mb-2 border p-2 rounded" placeholder="Organization Name" data-i18n-placeholder="organization_name">
+        <textarea class="w-full border p-2 rounded" rows="3" placeholder="Tasks & Skills Gained" data-i18n-placeholder="tasks_skills"></textarea>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title text-lg text-red-600" data-i18n="certifications">Certifications</h2>
+
+      <div class="mt-2">
+        <input type="text" class="w-full mb-2 border p-2 rounded" placeholder="Certification Name" data-i18n-placeholder="certification_name">
+        <input type="text" class="w-full mb-2 border p-2 rounded" placeholder="Year" data-i18n-placeholder="certification_year">
+      </div>
+    </section>
+
+    <div class="flex justify-between mt-8">
+      <button class="bg-red-600 text-white px-4 py-2 rounded" data-i18n="preview_cv">Preview CV</button>
+      <button class="bg-black text-white px-4 py-2 rounded" data-i18n="download_cv">Download PDF</button>
+    </div>
+  </main>
+
+  <script>
+    // Profile Picture Upload
+    document.getElementById('profilePic').addEventListener('change', function(event) {
+      const file = event.target.files[0];
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('profilePicPreview').src = e.target.result;
+      };
+      if (file) reader.readAsDataURL(file);
+    });
+
+    // Dark Mode from localStorage
+    if (localStorage.getItem('darkMode') === 'true') {
+      document.body.classList.add('dark-mode');
+    }
+
+    // Language from localStorage (for full multilingual support)
+    const translations = {
+      en: {
+        full_name: "Full Name",
+        profession: "Profession",
+        contact: "Contact",
+        languages: "Languages",
+        profile_summary: "Profile Summary",
+        summary_placeholder: "Write a short summary about yourself...",
+        education: "Education",
+        university_name: "University Name",
+        degree_field: "Degree & Field",
+        years_attended: "Years Attended (e.g., 2019–2023)",
+        work_experience: "Work Experience",
+        company_name: "Company Name",
+        job_title: "Job Title",
+        job_responsibilities: "Job Responsibilities",
+        internships: "Internships (if any)",
+        organization_name: "Organization Name",
+        tasks_skills: "Tasks & Skills Gained",
+        certifications: "Certifications",
+        certification_name: "Certification Name",
+        certification_year: "Year",
+        preview_cv: "Preview CV",
+        download_cv: "Download PDF"
+      },
+      fr: {
+        full_name: "Nom complet",
+        profession: "Profession",
+        contact: "Contact",
+        languages: "Langues",
+        profile_summary: "Résumé du profil",
+        summary_placeholder: "Écrivez un court résumé à propos de vous...",
+        education: "Éducation",
+        university_name: "Nom de l'université",
+        degree_field: "Diplôme et domaine",
+        years_attended: "Années fréquentées (ex: 2019–2023)",
+        work_experience: "Expérience professionnelle",
+        company_name: "Nom de l'entreprise",
+        job_title: "Titre du poste",
+        job_responsibilities: "Responsabilités du poste",
+        internships: "Stages (le cas échéant)",
+        organization_name: "Nom de l'organisation",
+        tasks_skills: "Tâches et compétences acquises",
+        certifications: "Certifications",
+        certification_name: "Nom de la certification",
+        certification_year: "Année",
+        preview_cv: "Aperçu du CV",
+        download_cv: "Télécharger PDF"
+      }
+    };
+
+    const lang = localStorage.getItem('language') || 'en';
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      el.textContent = translations[lang][key];
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      el.placeholder = translations[lang][key];
+    });
+  </script>
+</body>
+</html>

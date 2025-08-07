@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title data-i18n="dashboard_title">Job Analytics - Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body.dark-mode {
+      background-color: #1f2937;
+      color: #f9fafb;
+    }
+
+    body.dark-mode .card, body.dark-mode .bg-white {
+      background-color: #374151 !important;
+      color: #f9fafb !important;
+    }
+
+    .toggle-btn {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-900 p-6">
+
+  <!-- Language & Dark Mode Toggle -->
+  <div class="toggle-btn space-x-2">
+    <button id="toggleDark" class="bg-gray-800 text-white px-3 py-1 rounded">🌓</button>
+    <select id="langSelect" class="px-2 py-1 border rounded">
+      <option value="en">EN</option>
+      <option value="fr">FR</option>
+    </select>
+  </div>
+
+  <h1 class="text-2xl font-bold mb-6" data-i18n="dashboard_title">Job Analytics Dashboard</h1>
+
+  <!-- Stats Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+    <div class="card bg-white p-6 rounded shadow">
+      <h2 class="text-lg font-semibold" data-i18n="total_jobs">Total Jobs</h2>
+      <p id="totalJobs" class="text-3xl mt-2">0</p>
+    </div>
+    <div class="card bg-white p-6 rounded shadow">
+      <h2 class="text-lg font-semibold" data-i18n="total_applications">Applications</h2>
+      <p id="totalApplications" class="text-3xl mt-2">0</p>
+    </div>
+    <div class="card bg-white p-6 rounded shadow">
+      <h2 class="text-lg font-semibold" data-i18n="total_users">Job Seekers</h2>
+      <p id="totalUsers" class="text-3xl mt-2">0</p>
+    </div>
+    <div class="card bg-white p-6 rounded shadow">
+      <h2 class="text-lg font-semibold" data-i18n="total_employers">Employers</h2>
+      <p id="totalEmployers" class="text-3xl mt-2">0</p>
+    </div>
+  </div>
+
+  <!-- Chart Section -->
+  <div class="bg-white card p-6 rounded shadow mb-10">
+    <h2 class="text-xl font-bold mb-4" data-i18n="chart_jobs_per_day">Jobs Posted (Last 7 Days)</h2>
+    <canvas id="jobsChart" height="120"></canvas>
+  </div>
+
+  <!-- Top Applications Section -->
+  <div class="bg-white card p-6 rounded shadow">
+    <h2 class="text-xl font-bold mb-4" data-i18n="top_jobs">Top Applied Jobs</h2>
+    <div id="topApplications" class="space-y-3"></div>
+  </div>
+
+  <script>
+    // Language Translation
+    const translations = {
+      en: {
+        dashboard_title: "Job Analytics Dashboard",
+        total_jobs: "Total Jobs",
+        total_applications: "Applications",
+        total_users: "Job Seekers",
+        total_employers: "Employers",
+        chart_jobs_per_day: "Jobs Posted (Last 7 Days)",
+        top_jobs: "Top Applied Jobs"
+      },
+      fr: {
+        dashboard_title: "Tableau de Bord des Statistiques",
+        total_jobs: "Emplois publiés",
+        total_applications: "Candidatures",
+        total_users: "Chercheurs d'emploi",
+        total_employers: "Employeurs",
+        chart_jobs_per_day: "Emplois publiés (7 derniers jours)",
+        top_jobs: "Emplois les plus demandés"
+      }
+    };
+
+    function applyTranslations(lang) {
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[lang] && translations[lang][key]) {
+          el.innerText = translations[lang][key];
+        }
+      });
+    }
+
+    function setLang(lang) {
+      localStorage.setItem("lang", lang);
+      applyTranslations(lang);
+      document.getElementById("langSelect").value = lang;
+    }
+
+    function setDarkMode(enabled) {
+      if (enabled) {
+        document.body.classList.add("dark-mode");
+        localStorage.setItem("darkMode", "true");
+      } else {
+        document.body.classList.remove("dark-mode");
+        localStorage.setItem("darkMode", "false");
+      }
+    }
+
+    document.getElementById("langSelect").addEventListener("change", (e) => {
+      setLang(e.target.value);
+    });
+
+    document.getElementById("toggleDark").addEventListener("click", () => {
+      const isDark = document.body.classList.contains("dark-mode");
+      setDarkMode(!isDark);
+    });
+
+    // Load Preferences
+    document.addEventListener("DOMContentLoaded", async () => {
+      const lang = localStorage.getItem("lang") || "en";
+      const isDark = localStorage.getItem("darkMode") === "true";
+
+      setLang(lang);
+      setDarkMode(isDark);
+
+      const token = localStorage.getItem('token');
+      if (!token) return alert("Admin not logged in");
+
+      try {
+        const res = await fetch("http://localhost:5001/api/admin/analytics", {
+          headers: { "Authorization": `Bearer ${token}` }
+        });
+
+        const data = await res.json();
+
+        // Fill Stats
+        document.getElementById("totalJobs").innerText = data.totalJobs;
+        document.getElementById("totalApplications").innerText = data.totalApplications;
+        document.getElementById("totalUsers").innerText = data.totalUsers;
+        document.getElementById("totalEmployers").innerText = data.totalEmployers;
+
+        // Jobs per day chart
+        const labels = data.jobsPerDay.map(item => item._id);
+        const counts = data.jobsPerDay.map(item => item.count);
+
+        new Chart(document.getElementById('jobsChart'), {
+          type: 'bar',
+          data: {
+            labels: labels,
+            datasets: [{
+              label: 'Jobs',
+              data: counts,
+              backgroundColor: '#3b82f6'
+            }]
+          },
+          options: {
+            responsive: true,
+            scales: {
+              y: { beginAtZero: true }
+            }
+          }
+        });
+
+        // Top applications
+        const container = document.getElementById("topApplications");
+        data.applicationsPerJob.forEach(item => {
+          const div = document.createElement("div");
+          div.className = "p-4 border rounded bg-gray-100 dark-mode:bg-gray-800";
+          div.innerHTML = `<strong>${item.title}</strong> (${item.company})<br><span>${item.totalApplications} applications</span>`;
+          container.appendChild(div);
+        });
+
+      } catch (err) {
+        console.error(err);
+        alert("Could not load analytics.");
+      }
+    });
+  </script>
+</body>
+</html>

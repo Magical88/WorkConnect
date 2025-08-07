@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title data-i18n="login_title">Login | WorkConnect CM</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body.dark-mode {
+      background-color: #1f2937;
+      color: #f9fafb;
+    }
+
+    body.dark-mode input {
+      background-color: #374151;
+      color: #f9fafb;
+      border-color: #4b5563;
+    }
+
+    body.dark-mode .bg-white {
+      background-color: #2d3748 !important;
+    }
+
+    body.dark-mode .text-blue-800 {
+      color: #93c5fd !important;
+    }
+
+    body.dark-mode .bg-blue-700 {
+      background-color: #2563eb !important;
+    }
+
+    body.dark-mode .hover\:bg-blue-800:hover {
+      background-color: #1e40af !important;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100 text-gray-800 font-sans flex items-center justify-center min-h-screen">
+
+  <!-- Language & Dark Mode Toggle -->
+  <div class="absolute top-4 right-4 flex gap-3">
+    <button onclick="toggleDarkMode()" class="px-3 py-1 bg-gray-300 rounded dark-btn">🌙</button>
+    <select onchange="changeLanguage(this.value)" class="px-2 py-1 rounded bg-gray-300 text-black lang-select">
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+    </select>
+  </div>
+
+  <!-- Login Form -->
+  <form id="loginForm" class="bg-white p-8 rounded shadow-md w-full max-w-md space-y-4">
+    <h2 class="text-2xl font-bold text-center text-blue-800" data-i18n="login_heading">Login to Your Account</h2>
+
+    <input type="email" id="email" placeholder="Email" class="w-full p-3 border rounded" required data-i18n-placeholder="email_placeholder" />
+    <input type="password" id="password" placeholder="Password" class="w-full p-3 border rounded" required data-i18n-placeholder="password_placeholder" />
+
+    <button type="submit" class="w-full bg-blue-700 text-white py-2 rounded hover:bg-blue-800" data-i18n="login_btn">Login</button>
+    <p id="loginMsg" class="text-center text-sm text-green-600 font-semibold mt-2"></p>
+  </form>
+
+  <script>
+    // DARK MODE
+    const toggleDarkMode = () => {
+      document.body.classList.toggle("dark-mode");
+      localStorage.setItem("darkMode", document.body.classList.contains("dark-mode") ? "true" : "false");
+    };
+
+    if (localStorage.getItem("darkMode") === "true") {
+      document.body.classList.add("dark-mode");
+    }
+
+    // LANGUAGE SYSTEM
+    const translations = {
+      en: {
+        login_title: "Login | WorkConnect CM",
+        login_heading: "Login to Your Account",
+        email_placeholder: "Email",
+        password_placeholder: "Password",
+        login_btn: "Login"
+      },
+      fr: {
+        login_title: "Connexion | WorkConnect CM",
+        login_heading: "Connectez-vous à votre compte",
+        email_placeholder: "Adresse e-mail",
+        password_placeholder: "Mot de passe",
+        login_btn: "Connexion"
+      }
+    };
+
+    const applyTranslations = () => {
+      const lang = localStorage.getItem("language") || "en";
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[lang][key]) el.textContent = translations[lang][key];
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (translations[lang][key]) el.placeholder = translations[lang][key];
+      });
+      document.title = translations[lang]["login_title"];
+    };
+
+    const changeLanguage = (lang) => {
+      localStorage.setItem("language", lang);
+      applyTranslations();
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if (localStorage.getItem("language")) {
+        document.querySelector("select.lang-select").value = localStorage.getItem("language");
+      }
+      applyTranslations();
+    });
+
+    // LOGIN FORM
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      try {
+        const res = await fetch('http://localhost:5001/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await res.json();
+        if (res.ok) {
+          localStorage.setItem('token', data.token);
+          localStorage.setItem('userName', data.user.fullName);
+          localStorage.setItem('userEmail', data.user.email);
+          localStorage.setItem('userRole', data.user.role);
+
+          document.getElementById('loginMsg').innerText = "✅ Login successful!";
+
+          if (data.user.role === 'employer') {
+            window.location.href = 'employer-dashboard.html';
+          } else {
+            window.location.href = 'user-dashboard.html';
+          }
+        } else {
+          document.getElementById('loginMsg').innerText = data.msg || "❌ Login failed";
+        }
+      } catch (err) {
+        document.getElementById('loginMsg').innerText = "❌ An error occurred";
+      }
+    });
+  </script>
+
+</body>
+</html>

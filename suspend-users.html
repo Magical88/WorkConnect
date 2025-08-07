@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Suspend Users | Admin - WorkConnect CM</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-900 p-6 font-sans">
+
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-2xl font-bold" data-i18n="suspend_users">Suspend Users</h1>
+    <div class="space-x-2">
+      <button id="lang-en" class="px-3 py-1 bg-blue-600 text-white rounded">EN</button>
+      <button id="lang-fr" class="px-3 py-1 bg-green-600 text-white rounded">FR</button>
+      <button id="darkToggle" class="px-3 py-1 bg-gray-700 text-white rounded" data-i18n="toggle_dark_mode">Toggle Dark Mode</button>
+    </div>
+  </div>
+
+  <div id="userList" class="space-y-4">
+    <p data-i18n="loading_users">Loading users...</p>
+  </div>
+
+  <script>
+    const userList = document.getElementById('userList');
+
+    async function loadUsers() {
+      const token = localStorage.getItem('token');
+      try {
+        const res = await fetch('http://localhost:5001/api/admin/users', {
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+        const users = await res.json();
+        userList.innerHTML = '';
+
+        if (!users.length) {
+          userList.innerHTML = '<p data-i18n="no_users_found">No users found.</p>';
+          return;
+        }
+
+        users.forEach(user => {
+          const div = document.createElement('div');
+          div.className = 'bg-white p-4 rounded shadow-md';
+          div.innerHTML = `
+            <h3 class="font-semibold">${user.fullName} (${user.role})</h3>
+            <p>${user.email}</p>
+            <p>Status: <strong>${user.suspended ? 'Suspended' : 'Active'}</strong></p>
+            <button onclick="toggleSuspend('${user._id}', ${user.suspended})"
+              class="mt-2 px-4 py-1 rounded text-white ${user.suspended ? 'bg-green-600' : 'bg-red-600'}">
+              ${user.suspended ? 'Unsuspend' : 'Suspend'}
+            </button>
+          `;
+          userList.appendChild(div);
+        });
+      } catch (err) {
+        userList.innerHTML = '<p class="text-red-600">Error loading users.</p>';
+      }
+    }
+
+    async function toggleSuspend(userId, currentlySuspended) {
+      const token = localStorage.getItem('token');
+      const action = currentlySuspended ? 'unsuspend' : 'suspend';
+
+      try {
+        const res = await fetch(`http://localhost:5001/api/admin/${action}/${userId}`, {
+          method: 'PUT',
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+        const result = await res.json();
+        alert(result.msg || 'Updated');
+        loadUsers();
+      } catch (err) {
+        alert('Failed to update user status.');
+      }
+    }
+
+    // Dark Mode
+    const darkToggle = document.getElementById('darkToggle');
+    function applyDarkMode() {
+      const mode = localStorage.getItem('darkMode');
+      if (mode === 'enabled') {
+        document.body.classList.add('dark-mode');
+      } else {
+        document.body.classList.remove('dark-mode');
+      }
+    }
+    darkToggle.addEventListener('click', () => {
+      const current = localStorage.getItem('darkMode');
+      localStorage.setItem('darkMode', current === 'enabled' ? 'disabled' : 'enabled');
+      applyDarkMode();
+    });
+    applyDarkMode();
+
+    // Language toggle
+    const translations = {
+      en: {
+        suspend_users: "Suspend Users",
+        loading_users: "Loading users...",
+        no_users_found: "No users found.",
+        toggle_dark_mode: "Toggle Dark Mode"
+      },
+      fr: {
+        suspend_users: "Suspendre les utilisateurs",
+        loading_users: "Chargement des utilisateurs...",
+        no_users_found: "Aucun utilisateur trouvé.",
+        toggle_dark_mode: "Mode sombre"
+      }
+    };
+
+    function updateTranslations(lang) {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+    }
+
+    document.getElementById('lang-en').addEventListener('click', () => {
+      localStorage.setItem('language', 'en');
+      updateTranslations('en');
+    });
+    document.getElementById('lang-fr').addEventListener('click', () => {
+      localStorage.setItem('language', 'fr');
+      updateTranslations('fr');
+    });
+
+    const storedLang = localStorage.getItem('language') || 'en';
+    updateTranslations(storedLang);
+    loadUsers();
+  </script>
+
+  <style>
+    body.dark-mode {
+      background-color: #1f2937;
+      color: #f9fafb;
+    }
+    .dark-mode .bg-white {
+      background-color: #2d3748 !important;
+    }
+  </style>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User Dashboard | WorkConnect CM</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .toggle-bar {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      display: flex;
+      gap: 0.5rem;
+      z-index: 50;
+    }
+
+    body.dark-mode {
+      background-color: #1f2937;
+      color: #f9fafb;
+    }
+
+    body.dark-mode header,
+    body.dark-mode footer,
+    body.dark-mode .bg-white {
+      background-color: #2d3748 !important;
+      color: #f9fafb !important;
+    }
+
+    body.dark-mode a {
+      color: #90cdf4;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans">
+
+  <!-- Toggle Bar -->
+  <div class="toggle-bar">
+    <select id="languageSelect" class="p-2 rounded-md border">
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+    </select>
+    <button onclick="toggleDarkMode()" class="bg-gray-800 text-white px-3 py-1 rounded">🌓</button>
+  </div>
+
+  <header class="bg-blue-800 text-white p-4 flex justify-between items-center">
+    <h1 class="text-xl font-bold translate" data-en="WorkConnect CM" data-fr="WorkConnect CM"></h1>
+    <div class="flex gap-4 items-center">
+      <span id="userName" class="font-semibold"></span>
+      <button onclick="logout()" class="bg-red-600 px-4 py-1 rounded translate" data-en="Logout" data-fr="Déconnexion">Logout</button>
+    </div>
+  </header>
+
+  <main class="p-6">
+    <h2 class="text-2xl font-bold mb-4 translate" data-en="Welcome to your Dashboard" data-fr="Bienvenue sur votre tableau de bord"></h2>
+    <div class="grid md:grid-cols-2 gap-6">
+      <!-- Saved Jobs -->
+      <div class="bg-white p-4 rounded shadow">
+        <h3 class="text-lg font-semibold mb-2 translate" data-en="Saved Jobs" data-fr="Emplois enregistrés"></h3>
+        <ul id="savedJobsList" class="text-gray-600">Loading...</ul>
+      </div>
+
+      <!-- User Profile -->
+      <div class="bg-white p-4 rounded shadow">
+        <h3 class="text-lg font-semibold mb-2 translate" data-en="Your Profile" data-fr="Votre profil"></h3>
+        <p><strong class="translate" data-en="Email:" data-fr="E-mail :">Email:</strong> <span id="userEmail"></span></p>
+        <p><strong class="translate" data-en="Role:" data-fr="Rôle :">Role:</strong> <span id="userRole"></span></p>
+      </div>
+    </div>
+
+    <!-- View More Jobs -->
+    <div class="mt-10 text-center">
+      <a href="jobs.html" class="inline-block bg-blue-700 hover:bg-blue-800 text-white px-6 py-2 rounded translate" data-en="View More Jobs" data-fr="Voir plus d'emplois">View More Jobs</a>
+    </div>
+  </main>
+
+  <footer class="bg-gray-900 text-white pt-10 pb-6 mt-16">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-5 gap-8 text-sm">
+      <div>
+        <img src="logo.png" alt="WorkConnect CM Logo" class="w-16 h-16 mb-2 rounded shadow-lg" />
+        <p class="text-gray-300 translate" data-en="WorkConnect CM is your trusted partner for job search and hiring in Cameroon. Empowering careers, enabling growth." data-fr="WorkConnect CM est votre partenaire de confiance pour la recherche d'emploi et le recrutement au Cameroun. Valoriser les carrières, favoriser la croissance."></p>
+      </div>
+
+      <div>
+        <h3 class="font-bold mb-3 text-purple-400 translate" data-en="About Us" data-fr="À propos de nous">About Us</h3>
+        <ul class="space-y-2 text-gray-400">
+          <li><a href="our-story.html" class="hover:underline translate" data-en="Our Story" data-fr="Notre histoire">Our Story</a></li>
+          <li><a href="careers.html" class="hover:underline translate" data-en="Careers" data-fr="Carrières">Careers</a></li>
+          <li><a href="team.html" class="hover:underline translate" data-en="Team" data-fr="Équipe">Team</a></li>
+          <li><a href="press.html" class="hover:underline translate" data-en="Press" data-fr="Presse">Press</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-bold mb-3 text-purple-400 translate" data-en="Services" data-fr="Services">Services</h3>
+        <ul class="space-y-2 text-gray-400">
+          <li><a href="#" class="hover:underline translate" data-en="Find Jobs" data-fr="Trouver un emploi">Find Jobs</a></li>
+          <li><a href="#" class="hover:underline translate" data-en="Post a Job" data-fr="Publier une offre">Post a Job</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-bold mb-3 text-purple-400 translate" data-en="Contact" data-fr="Contact">Contact</h3>
+        <p class="text-gray-400"><span class="translate" data-en="Email" data-fr="E-mail">Email</span>: info@workconnect.cm</p>
+        <p class="text-gray-400"><span class="translate" data-en="Phone" data-fr="Téléphone">Phone</span>: +237 6XX XXX XXX</p>
+        <p class="text-gray-400"><span class="translate" data-en="Location" data-fr="Lieu">Location</span>: Yaoundé, Cameroon</p>
+      </div>
+
+      <div>
+        <h3 class="font-bold mb-3 text-purple-400 translate" data-en="Follow Us" data-fr="Suivez-nous">Follow Us</h3>
+        <div class="flex space-x-4 mt-2">
+          <a href="#" class="hover:text-purple-300">Instagram</a>
+          <a href="#" class="hover:text-purple-300">Tiktok</a>
+          <a href="#" class="hover:text-purple-300">Facebook</a>
+          <a href="#" class="hover:text-purple-300">Twitter</a>
+        </div>
+      </div>
+    </div>
+    <div class="mt-10 border-t border-gray-700 pt-4 text-center text-gray-500 text-xs translate" data-en="© 2025 WorkConnect CM. All rights reserved." data-fr="© 2025 WorkConnect CM. Tous droits réservés.">
+      © 2025 WorkConnect CM. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Load language and dark mode from localStorage
+    document.addEventListener("DOMContentLoaded", () => {
+      const lang = localStorage.getItem("language") || "en";
+      const dark = localStorage.getItem("darkMode") === "true";
+
+      document.getElementById("languageSelect").value = lang;
+      if (dark) document.body.classList.add("dark-mode");
+
+      applyLanguage();
+
+      const token = localStorage.getItem('token');
+      const name = localStorage.getItem('userName');
+      const email = localStorage.getItem('userEmail');
+      const role = localStorage.getItem('userRole');
+
+      document.getElementById('userName').innerText = name || '';
+      document.getElementById('userEmail').innerText = email || 'Unknown';
+      document.getElementById('userRole').innerText = role || 'N/A';
+
+      if (!token) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      fetch('http://localhost:5001/api/user/saved', {
+        headers: { 'Authorization': `Bearer ${token}` }
+      })
+        .then(res => res.json())
+        .then(savedJobs => {
+          const list = document.getElementById('savedJobsList');
+          list.innerHTML = '';
+
+          if (!savedJobs.length) {
+            list.innerHTML = '<li>No saved jobs.</li>';
+          } else {
+            savedJobs.forEach(job => {
+              const li = document.createElement('li');
+              li.className = 'mb-2';
+              li.innerHTML = `<strong>${job.title}</strong> at ${job.company} (${job.location})`;
+              list.appendChild(li);
+            });
+          }
+        })
+        .catch(() => {
+          document.getElementById('savedJobsList').innerText = 'Failed to load saved jobs.';
+        });
+    });
+
+    document.getElementById("languageSelect").addEventListener("change", () => {
+      localStorage.setItem("language", languageSelect.value);
+      applyLanguage();
+    });
+
+    function applyLanguage() {
+      const lang = localStorage.getItem("language") || "en";
+      document.querySelectorAll(".translate").forEach(el => {
+        if (el.dataset[lang]) {
+          el.textContent = el.dataset[lang];
+        }
+      });
+    }
+
+    function toggleDarkMode() {
+      const isDark = document.body.classList.toggle("dark-mode");
+      localStorage.setItem("darkMode", isDark);
+    }
+
+    function logout() {
+      localStorage.clear();
+      window.location.href = 'login.html';
+    }
+  </script>
+</body>
+</html>

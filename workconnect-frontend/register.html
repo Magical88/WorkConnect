@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title data-i18n="register_title">Register | WorkConnect CM</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body.dark-mode {
+      background-color: #1f2937;
+      color: #f9fafb;
+    }
+
+    body.dark-mode input,
+    body.dark-mode select,
+    body.dark-mode textarea {
+      background-color: #374151;
+      color: #f9fafb;
+      border-color: #4b5563;
+    }
+
+    body.dark-mode .bg-white {
+      background-color: #2d3748 !important;
+    }
+
+    body.dark-mode .text-blue-800 {
+      color: #93c5fd !important;
+    }
+
+    body.dark-mode .bg-blue-700 {
+      background-color: #2563eb !important;
+    }
+
+    body.dark-mode .hover\:bg-blue-800:hover {
+      background-color: #1e40af !important;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100 text-gray-800 font-sans flex items-center justify-center min-h-screen">
+
+  <!-- Language & Dark Mode Toggle -->
+  <div class="absolute top-4 right-4 flex gap-3">
+    <button onclick="toggleDarkMode()" class="px-3 py-1 bg-gray-300 rounded dark-btn">🌙</button>
+    <select onchange="changeLanguage(this.value)" class="px-2 py-1 rounded bg-gray-300 text-black lang-select">
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+    </select>
+  </div>
+
+  <!-- Registration Form -->
+  <form id="registerForm" class="bg-white p-8 rounded shadow-md w-full max-w-md space-y-4">
+    <h2 class="text-2xl font-bold text-center text-blue-800" data-i18n="create_account">Create Your Account</h2>
+
+    <input type="text" id="name" placeholder="Full Name" class="w-full p-3 border rounded" required data-i18n-placeholder="full_name" />
+    <input type="email" id="email" placeholder="Email Address" class="w-full p-3 border rounded" required data-i18n-placeholder="email_address" />
+    <input type="password" id="password" placeholder="Password" class="w-full p-3 border rounded" required data-i18n-placeholder="password" />
+
+    <button type="submit" class="w-full bg-blue-700 text-white py-2 rounded hover:bg-blue-800" data-i18n="register_btn">Register</button>
+    <p id="registerMsg" class="text-center text-sm text-green-500 font-semibold mt-2"></p>
+  </form>
+
+  <script>
+    // DARK MODE
+    const toggleDarkMode = () => {
+      document.body.classList.toggle("dark-mode");
+      localStorage.setItem("darkMode", document.body.classList.contains("dark-mode") ? "true" : "false");
+    };
+
+    if (localStorage.getItem("darkMode") === "true") {
+      document.body.classList.add("dark-mode");
+    }
+
+    // LANGUAGE SYSTEM
+    const translations = {
+      en: {
+        register_title: "Register | WorkConnect CM",
+        create_account: "Create Your Account",
+        full_name: "Full Name",
+        email_address: "Email Address",
+        password: "Password",
+        register_btn: "Register"
+      },
+      fr: {
+        register_title: "S'inscrire | WorkConnect CM",
+        create_account: "Créer un compte",
+        full_name: "Nom complet",
+        email_address: "Adresse e-mail",
+        password: "Mot de passe",
+        register_btn: "S'inscrire"
+      }
+    };
+
+    const applyTranslations = () => {
+      const lang = localStorage.getItem("language") || "en";
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[lang][key]) el.textContent = translations[lang][key];
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (translations[lang][key]) el.placeholder = translations[lang][key];
+      });
+      document.title = translations[lang]["register_title"];
+    };
+
+    const changeLanguage = (lang) => {
+      localStorage.setItem("language", lang);
+      applyTranslations();
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if (localStorage.getItem("language")) {
+        document.querySelector("select.lang-select").value = localStorage.getItem("language");
+      }
+      applyTranslations();
+    });
+
+    // REGISTRATION FORM SUBMIT
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      try {
+        const res = await fetch('http://localhost:5001/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, password, role: 'jobseeker' })
+        });
+
+        const data = await res.json();
+        document.getElementById('registerMsg').innerText = res.ok ? "✅ Registered successfully!" : (data.msg || '❌ Registration failed.');
+      } catch (err) {
+        document.getElementById('registerMsg').innerText = '❌ Error occurred during registration';
+      }
+    });
+  </script>
+</body>
+</html>

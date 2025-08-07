@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title data-i18n="submit_job">Submit Job</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body.dark-mode {
+      background-color: #1f2937;
+      color: #f9fafb;
+    }
+    body.dark-mode input,
+    body.dark-mode textarea {
+      background-color: #374151;
+      color: #f9fafb;
+      border-color: #4b5563;
+    }
+    body.dark-mode .bg-white {
+      background-color: #2d3748 !important;
+    }
+    body.dark-mode footer {
+      background-color: #111827 !important;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 p-6">
+
+  <!-- Toggle Buttons -->
+  <div class="flex justify-end mb-4 space-x-2">
+    <button onclick="toggleLanguage()" class="px-3 py-1 bg-blue-500 text-white rounded" id="langBtn">Français</button>
+    <button onclick="toggleDarkMode()" class="px-3 py-1 bg-gray-800 text-white rounded" id="darkBtn" data-i18n="toggle_dark">Dark Mode</button>
+  </div>
+
+  <div class="max-w-xl mx-auto bg-white shadow-md p-8 rounded">
+    <h2 class="text-2xl font-bold mb-4" data-i18n="post_job">Post a Job</h2>
+    <form id="jobForm" class="space-y-4">
+      <input type="text" id="title" data-i18n-placeholder="job_title" placeholder="Job Title" class="w-full p-2 border rounded" required />
+      <input type="text" id="company" data-i18n-placeholder="company_name" placeholder="Company Name" class="w-full p-2 border rounded" required />
+      <input type="text" id="location" data-i18n-placeholder="location" placeholder="Location" class="w-full p-2 border rounded" required />
+      <input type="text" id="salary" data-i18n-placeholder="salary" placeholder="Salary (Optional)" class="w-full p-2 border rounded" />
+      <textarea id="description" data-i18n-placeholder="job_description" placeholder="Job Description" class="w-full p-2 border rounded" rows="4" required></textarea>
+      <textarea id="requirements" data-i18n-placeholder="job_requirements" placeholder="Job Requirements" class="w-full p-2 border rounded" rows="3"></textarea>
+      <button type="submit" class="bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700" data-i18n="submit">Submit</button>
+    </form>
+    <p id="responseMsg" class="mt-4 text-center text-green-600"></p>
+  </div>
+
+  <!-- Job submission script -->
+  <script>
+    const form = document.getElementById('jobForm');
+    const responseMsg = document.getElementById('responseMsg');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const jobData = {
+        title: document.getElementById('title').value,
+        company: document.getElementById('company').value,
+        location: document.getElementById('location').value,
+        salary: document.getElementById('salary').value,
+        description: document.getElementById('description').value,
+        requirements: document.getElementById('requirements').value,
+      };
+
+      try {
+        const res = await fetch('http://localhost:5001/api/jobs', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer YOUR_TOKEN_HERE'
+          },
+          body: JSON.stringify(jobData),
+        });
+
+        const data = await res.json();
+        responseMsg.innerText = res.ok ? (data.msg || 'Job posted successfully!') : (data.msg || 'Error: Job could not be posted.');
+        if (res.ok) form.reset();
+      } catch (err) {
+        responseMsg.innerText = 'Server Error: ' + err.message;
+      }
+    });
+  </script>
+
+  <!-- Language + Dark mode persistence script -->
+  <script>
+    const translations = {
+      en: {
+        submit_job: "Submit Job",
+        post_job: "Post a Job",
+        job_title: "Job Title",
+        company_name: "Company Name",
+        location: "Location",
+        salary: "Salary (Optional)",
+        job_description: "Job Description",
+        job_requirements: "Job Requirements",
+        submit: "Submit",
+        toggle_dark: "Dark Mode"
+      },
+      fr: {
+        submit_job: "Soumettre une offre",
+        post_job: "Publier une offre",
+        job_title: "Titre du poste",
+        company_name: "Nom de l'entreprise",
+        location: "Lieu",
+        salary: "Salaire (optionnel)",
+        job_description: "Description du poste",
+        job_requirements: "Exigences du poste",
+        submit: "Soumettre",
+        toggle_dark: "Mode Sombre"
+      }
+    };
+
+    function translatePage(lang) {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (translations[lang] && translations[lang][key]) {
+          el.placeholder = translations[lang][key];
+        }
+      });
+    }
+
+    function toggleLanguage() {
+      const current = localStorage.getItem('lang') || 'en';
+      const next = current === 'en' ? 'fr' : 'en';
+      localStorage.setItem('lang', next);
+      translatePage(next);
+      document.getElementById('langBtn').textContent = next === 'en' ? 'Français' : 'English';
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      localStorage.setItem('darkMode', document.body.classList.contains('dark-mode') ? 'on' : 'off');
+    }
+
+    window.onload = () => {
+      const lang = localStorage.getItem('lang') || 'en';
+      const dark = localStorage.getItem('darkMode') === 'on';
+      if (dark) document.body.classList.add('dark-mode');
+      translatePage(lang);
+      document.getElementById('langBtn').textContent = lang === 'en' ? 'Français' : 'English';
+    };
+  </script>
+
+  <!-- Footer (unchanged, uses data-i18n for translation-ready content) -->
+  <footer class="bg-gray-900 text-white pt-10 pb-6 mt-16">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-5 gap-8 text-sm">
+      <div>
+        <img src="logo.png" alt="WorkConnect CM Logo" class="w-16 h-16 mb-2 rounded shadow-lg" />
+        <p class="text-gray-300">WorkConnect CM is your trusted partner for job search and hiring in Cameroon. Empowering careers, enabling growth.</p>
+      </div>
+      <div>
+        <h3 class="font-bold mb-3 text-purple-400" data-i18n="about_us">About Us</h3>
+        <ul class="space-y-2 text-gray-400">
+          <li><a href="our-story.html" class="hover:underline" data-i18n="our_story">Our Story</a></li>
+          <li><a href="careers.html" class="hover:underline" data-i18n="careers">Careers</a></li>
+          <li><a href="team.html" class="hover:underline" data-i18n="team">Team</a></li>
+          <li><a href="press.html" class="hover:underline" data-i18n="press">Press</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-bold mb-3 text-purple-400" data-i18n="services">Services</h3>
+        <ul class="space-y-2 text-gray-400">
+          <li><a href="#" class="hover:underline" data-i18n="find_jobs">Find Jobs</a></li>
+          <li><a href="#" class="hover:underline" data-i18n="post_a_job">Post a Job</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-bold mb-3 text-purple-400" data-i18n="contact">Contact</h3>
+        <p class="text-gray-400"><span data-i18n="email">Email</span>: info@workconnect.cm</p>
+        <p class="text-gray-400"><span data-i18n="phone">Phone</span>: +237 6XX XXX XXX</p>
+        <p class="text-gray-400"><span data-i18n="location">Location</span>: Yaoundé, Cameroon</p>
+      </div>
+      <div>
+        <h3 class="font-bold mb-3 text-purple-400" data-i18n="follow_us">Follow Us</h3>
+        <div class="flex space-x-4 mt-2">
+          <a href="#" class="hover:text-purple-300">Instagram</a>
+          <a href="#" class="hover:text-purple-300">Tiktok</a>
+          <a href="#" class="hover:text-purple-300">Facebook</a>
+          <a href="#" class="hover:text-purple-300">Twitter</a>
+        </div>
+      </div>
+    </div>
+    <div class="mt-10 border-t border-gray-700 pt-4 text-center text-gray-500 text-xs" data-i18n="copyright">
+      &copy; 2025 WorkConnect CM. All rights reserved.
+    </div>
+  </footer>
+</body>
+</html>

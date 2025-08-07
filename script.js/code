@@ -1,0 +1,233 @@
+<script>
+// Simulated User Login State
+let currentUser = null;
+
+function updateNavigation() {
+  const authLinks = document.getElementById('authLinks');
+  if (!authLinks) return;
+
+  if (currentUser) {
+    authLinks.innerHTML = `
+      <span>${getText("hello")}, ${currentUser}</span>
+      <a href="#" onclick="logout()">${getText("logout")}</a>
+    `;
+  } else {
+    authLinks.innerHTML = `
+      <a href="#" onclick="openModal('loginModal')">${getText("login")}</a>
+      <a href="#" onclick="openModal('registerModal')">${getText("register")}</a>
+    `;
+  }
+}
+
+function logout() {
+  currentUser = null;
+  updateNavigation();
+  alert(getText("loggedOut"));
+}
+
+function handleLogin() {
+  const email = document.getElementById('loginEmail')?.value;
+  const password = document.getElementById('loginPassword')?.value;
+  if (email && password) {
+    currentUser = email;
+    closeModal('loginModal');
+    updateNavigation();
+    alert(getText("loginSuccess"));
+  } else {
+    alert(getText("fillAllFields"));
+  }
+}
+
+function handleRegister() {
+  const name = document.getElementById('registerName')?.value;
+  const email = document.getElementById('registerEmail')?.value;
+  const password = document.getElementById('registerPassword')?.value;
+  if (name && email && password) {
+    currentUser = email;
+    closeModal('registerModal');
+    updateNavigation();
+    alert(getText("registerSuccess"));
+  } else {
+    alert(getText("completeAllFields"));
+  }
+}
+
+function openModal(id) {
+  document.getElementById(id).style.display = 'block';
+}
+
+function closeModal(id) {
+  document.getElementById(id).style.display = 'none';
+}
+
+window.onclick = function(event) {
+  const modals = document.querySelectorAll('.modal');
+  modals.forEach(modal => {
+    if (event.target === modal) {
+      modal.style.display = 'none';
+    }
+  });
+};
+
+function toggleMenu() {
+  const nav = document.getElementById("navMenu");
+  nav.classList.toggle("show");
+}
+
+document.getElementById("jobSearchInput")?.addEventListener("input", function () {
+  const searchTerm = this.value.toLowerCase();
+  const jobs = document.querySelectorAll(".job");
+  jobs.forEach(function (job) {
+    const text = job.innerText.toLowerCase();
+    job.style.display = text.includes(searchTerm) ? "block" : "none";
+  });
+});
+
+document.getElementById("contactForm")?.addEventListener("submit", function (e) {
+  e.preventDefault();
+  this.reset();
+  document.getElementById("formResponse").style.display = "block";
+  setTimeout(() => {
+    document.getElementById("formResponse").style.display = "none";
+  }, 5000);
+});
+
+document.getElementById("employerForm")?.addEventListener("submit", function (e) {
+  e.preventDefault();
+  const title = document.getElementById("jobTitle")?.value.trim();
+  const company = document.getElementById("companyName")?.value.trim();
+  const description = document.getElementById("jobDescription")?.value.trim();
+
+  const jobSection = document.querySelector(".job-listings");
+  const newJob = document.createElement("div");
+  newJob.className = "job";
+  newJob.innerHTML = `
+    <h3>${title}</h3>
+    <p><strong>${getText("company")}:</strong> ${company}</p>
+    <p><strong>${getText("description")}:</strong> ${description}</p>
+    <button>${getText("applyNow")}</button>
+  `;
+  jobSection.appendChild(newJob);
+  this.reset();
+});
+
+const categoryFilter = document.getElementById('categoryFilter');
+const locationFilter = document.getElementById('locationFilter');
+const typeFilter = document.getElementById('typeFilter');
+const jobs = document.querySelectorAll('.job');
+
+function filterJobs() {
+  const selectedCategory = categoryFilter?.value.toLowerCase();
+  const selectedLocation = locationFilter?.value.toLowerCase();
+  const selectedType = typeFilter?.value.toLowerCase();
+
+  jobs.forEach(job => {
+    const category = job.dataset.category?.toLowerCase() || '';
+    const location = job.dataset.location?.toLowerCase() || '';
+    const type = job.dataset.type?.toLowerCase() || '';
+
+    const matchesCategory = !selectedCategory || category === selectedCategory;
+    const matchesLocation = !selectedLocation || location === selectedLocation;
+    const matchesType = !selectedType || type === selectedType;
+
+    job.style.display = (matchesCategory && matchesLocation && matchesType) ? 'block' : 'none';
+  });
+}
+
+categoryFilter?.addEventListener('change', filterJobs);
+locationFilter?.addEventListener('change', filterJobs);
+typeFilter?.addEventListener('change', filterJobs);
+
+// ✅ LANGUAGE TOGGLE
+let currentLang = 'en';
+
+const translations = {
+  en: {
+    login: "Login",
+    register: "Register",
+    hello: "Hello",
+    logout: "Logout",
+    loggedOut: "You have been logged out",
+    loginSuccess: "Login successful (simulated)",
+    registerSuccess: "Registration successful (simulated)",
+    fillAllFields: "Please fill in all fields",
+    completeAllFields: "Please complete all fields",
+    company: "Company",
+    description: "Description",
+    applyNow: "Apply Now"
+  },
+  fr: {
+    login: "Connexion",
+    register: "S'inscrire",
+    hello: "Bonjour",
+    logout: "Déconnexion",
+    loggedOut: "Vous avez été déconnecté",
+    loginSuccess: "Connexion réussie (simulée)",
+    registerSuccess: "Inscription réussie (simulée)",
+    fillAllFields: "Veuillez remplir tous les champs",
+    completeAllFields: "Veuillez compléter tous les champs",
+    company: "Entreprise",
+    description: "Description",
+    applyNow: "Postuler maintenant"
+  }
+};
+
+function getText(key) {
+  return translations[currentLang][key] || key;
+}
+
+function toggleLanguage() {
+  currentLang = currentLang === 'en' ? 'fr' : 'en';
+  updateNavigation();
+  alert(`Language switched to ${currentLang.toUpperCase()}`);
+}
+
+// 🌓 DARK MODE TOGGLE
+function toggleDarkMode() {
+  document.documentElement.classList.toggle("dark");
+}
+
+// 💬 FLOATING CHAT
+function openChatBox() {
+  alert("Chat with Support will be available soon.");
+}
+
+// Init
+document.addEventListener("DOMContentLoaded", () => {
+  updateNavigation();
+});
+</script>
+function findSimilarRoles(selectedRole) {
+  const allJobs = document.querySelectorAll(".job");
+  let foundExact = false;
+
+  // First, hide all jobs
+  allJobs.forEach(job => job.style.display = "none");
+
+  // Try to match exact roles
+  allJobs.forEach(job => {
+    const role = job.dataset.role?.toLowerCase() || "";
+    if (role === selectedRole.toLowerCase()) {
+      job.style.display = "block";
+      foundExact = true;
+    }
+  });
+
+  // If no exact matches, show similar roles
+  if (!foundExact) {
+    allJobs.forEach(job => {
+      const role = job.dataset.role?.toLowerCase() || "";
+      if (
+        role.includes(selectedRole.split(" ")[0].toLowerCase()) || // e.g., "developer"
+        role.includes("developer") && selectedRole.toLowerCase().includes("developer") ||
+        role.includes("designer") && selectedRole.toLowerCase().includes("designer")
+      ) {
+        job.style.display = "block";
+      }
+    });
+  }
+}
+
+
+
+

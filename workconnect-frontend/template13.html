@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CV Template 13 - Elegant Minimalist</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      background-color: #fefcf5;
+    }
+    .accent {
+      color: #4b5320;
+    }
+    .section-border {
+      border-left: 4px solid #4b5320;
+      padding-left: 1rem;
+    }
+  </style>
+</head>
+<body class="text-gray-800 p-6">
+  <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-md p-8 space-y-8">
+    <!-- Header -->
+    <header class="text-center">
+      <img id="profilePhoto" src="https://via.placeholder.com/100" alt="Profile Picture" class="mx-auto w-24 h-24 rounded-full mb-4 object-cover" />
+      <h1 id="fullName" class="text-3xl font-bold accent">Your Name</h1>
+      <p id="profession" class="text-lg italic text-gray-500">Your Profession</p>
+    </header>
+
+    <!-- Contact -->
+    <section class="text-center space-y-1">
+      <p id="email">📧 email@example.com</p>
+      <p id="phone">📞 +1234567890</p>
+      <p id="address">📍 Yaoundé, Cameroon</p>
+    </section>
+
+    <!-- Profile Summary -->
+    <section class="section-border">
+      <h2 class="text-xl font-semibold accent mb-2">Profile Summary</h2>
+      <p id="summary" class="text-sm">Brief profile summary describing your goals, background, and strengths.</p>
+    </section>
+
+    <!-- Education -->
+    <section class="section-border">
+      <h2 class="text-xl font-semibold accent mb-2">Education</h2>
+      <div id="educationList" class="space-y-2">
+        <div>
+          <p class="font-bold text-sm">University of Example</p>
+          <p class="text-xs text-gray-600">Bachelor in Economics, 2020 - 2023</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work Experience -->
+    <section class="section-border">
+      <h2 class="text-xl font-semibold accent mb-2">Work Experience</h2>
+      <div id="experienceList" class="space-y-4">
+        <div>
+          <p class="font-bold text-sm">Intern - Finance Department</p>
+          <p class="text-xs text-gray-600">ABC Company, 2023</p>
+          <ul class="list-disc ml-5 text-xs text-gray-700">
+            <li>Conducted financial research and reporting</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section-border">
+      <h2 class="text-xl font-semibold accent mb-2">Skills</h2>
+      <ul id="skills" class="list-disc ml-5 text-sm space-y-1">
+        <li>Microsoft Excel</li>
+        <li>Team Leadership</li>
+      </ul>
+    </section>
+
+    <!-- Certifications -->
+    <section class="section-border">
+      <h2 class="text-xl font-semibold accent mb-2">Certifications</h2>
+      <ul id="certificationsList" class="list-disc ml-5 text-sm space-y-1">
+        <li>Certificate in Business Communication – 2024</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>

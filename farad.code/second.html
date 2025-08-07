@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorkConnect CM</title>
+  <link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans text-base">
+
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white py-12 px-4">
+    <div class="flex flex-col md:flex-row items-center justify-center gap-10 max-w-6xl mx-auto">
+      <div class="text-center md:text-left">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">Your Career Starts With Us</h1>
+        <p class="text-lg mb-8">WorkConnect CM helps connect Cameroonian talent to top opportunities nationwide.</p>
+        <div class="flex flex-col sm:flex-row justify-center md:justify-start gap-4">
+          <a href="browse-jobs.html" class="bg-white text-purple-700 px-6 py-3 rounded font-semibold hover:bg-gray-100">Find Jobs</a>
+          <a href="employers.html" class="bg-yellow-400 text-white px-6 py-3 rounded font-semibold hover:bg-yellow-500">Post a Job</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search Section -->
+  <section class="bg-white py-12 px-4 shadow-md">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-8">
+        <h2 class="text-2xl font-bold text-gray-800">Search for Jobs</h2>
+        <p class="text-gray-500 text-sm">Find the right opportunity across Cameroon</p>
+      </div>
+      <form class="grid md:grid-cols-4 gap-4">
+        <input type="text" placeholder="Job title or keyword" class="col-span-2 md:col-span-1 p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-purple-500" />
+        <input type="text" placeholder="Location (e.g. Douala, Yaoundé)" class="col-span-2 md:col-span-1 p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-purple-500" />
+        <select class="col-span-2 md:col-span-1 p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-purple-500">
+          <option value="">All Categories</option>
+          <option value="it">IT & Software</option>
+          <option value="education">Education</option>
+          <option value="health">Healthcare</option>
+          <option value="finance">Finance</option>
+          <option value="engineering">Engineering</option>
+          <option value="others">Others</option>
+        </select>
+        <button type="submit" class="col-span-2 md:col-span-1 bg-purple-700 hover:bg-purple-800 text-white py-3 px-6 rounded font-semibold">
+          Search
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Popular Job Roles Section -->
+  <section class="py-12 px-4 bg-white">
+    <h2 class="text-2xl font-bold text-center text-purple-800 mb-6">Popular Job Roles</h2>
+    <div class="flex flex-wrap justify-center gap-3 text-sm font-semibold">
+      <button class="flex items-center gap-1 px-4 py-2 bg-purple-100 text-purple-800 rounded-full border border-purple-300 hover:bg-purple-200 transition">💻 Full Stack Developer</button>
+      <button class="flex items-center gap-1 px-4 py-2 bg-purple-100 text-purple-800 rounded-full border border-purple-300 hover:bg-purple-200 transition">🖥️ Back-end Developer</button>
+      <button class="flex items-center gap-1 px-4 py-2 bg-purple-100 text-purple-800 rounded-full border border-purple-300 hover:bg-purple-200 transition">🎨 Graphic Designer</button>
+      <button class="flex items-center gap-1 px-4 py-2 bg-purple-100 text-purple-800 rounded-full border border-purple-300 hover:bg-purple-200 transition">📊 Senior Accountant</button>
+      <button class="flex items-center gap-1 px-4 py-2 bg-purple-100 text-purple-800 rounded-full border border-purple-300 hover:bg-purple-200 transition">🧠 UI Designer</button>
+      <button class="flex items-center gap-1 px-4 py-2 bg-purple-100 text-purple-800 rounded-full border border-purple-300 hover:bg-purple-200 transition">📣 Employer Branding</button>
+    </div>
+  </section>
+
+</body>
+</html>

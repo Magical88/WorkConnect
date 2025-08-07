@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CV Template 6 - Stylish Gray-Blue</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap');
+    body {
+      font-family: 'Open Sans', sans-serif;
+    }
+
+    body.dark-mode {
+      background-color: #1a202c;
+      color: #edf2f7;
+    }
+
+    .dark-mode .bg-white { background-color: #2d3748 !important; }
+    .dark-mode .text-gray-700 { color: #cbd5e0 !important; }
+    .dark-mode input, 
+    .dark-mode textarea {
+      background-color: #4a5568;
+      color: white;
+    }
+
+    .section-heading {
+      @apply text-blue-700 font-bold text-lg border-b pb-1 mb-2;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-700 p-6">
+
+  <div class="max-w-4xl mx-auto bg-white shadow-md rounded p-6 space-y-8">
+    <!-- Profile & Picture -->
+    <div class="flex items-center space-x-6">
+      <div>
+        <img id="profilePicPreview" src="https://via.placeholder.com/100" alt="Profile Picture" class="w-24 h-24 rounded-full object-cover" />
+        <input type="file" accept="image/*" id="profilePic" class="mt-2 text-sm">
+      </div>
+      <div>
+        <h1 class="text-2xl font-bold" data-i18n="full_name">Full Name</h1>
+        <p class="text-blue-700 font-semibold" data-i18n="profession">Profession</p>
+        <p id="emailField">📧 Email: example@email.com</p>
+        <p id="phoneField">📞 Phone: +237 6XX XXX XXX</p>
+        <p id="addressField">📍 Address: City, Country</p>
+      </div>
+    </div>
+
+    <!-- Profile Summary -->
+    <div>
+      <h2 class="section-heading" data-i18n="profile_summary">Profile Summary</h2>
+      <textarea class="w-full border p-2 rounded" rows="4" placeholder="Write a brief summary..." data-i18n-placeholder="summary_placeholder"></textarea>
+    </div>
+
+    <!-- Education -->
+    <div>
+      <h2 class="section-heading" data-i18n="education">Education</h2>
+
+      <div class="space-y-4">
+        <div>
+          <h3 class="font-semibold text-blue-600" data-i18n="primary_school">Primary School</h3>
+          <input type="text" class="w-full border p-2 rounded mt-1" placeholder="Name of School" data-i18n-placeholder="school_name">
+          <input type="text" class="w-full border p-2 rounded mt-2" placeholder="Years (e.g., 2005–2010)" data-i18n-placeholder="years">
+        </div>
+        <div>
+          <h3 class="font-semibold text-blue-600" data-i18n="secondary_school">Secondary School</h3>
+          <input type="text" class="w-full border p-2 rounded mt-1" placeholder="Name of School" data-i18n-placeholder="school_name">
+          <input type="text" class="w-full border p-2 rounded mt-2" placeholder="Years (e.g., 2010–2017)" data-i18n-placeholder="years">
+        </div>
+        <div>
+          <h3 class="font-semibold text-blue-600" data-i18n="university">University</h3>
+          <input type="text" class="w-full border p-2 rounded mt-1" placeholder="University Name" data-i18n-placeholder="university_name">
+          <input type="text" class="w-full border p-2 rounded mt-2" placeholder="Degree & Field" data-i18n-placeholder="degree_field">
+          <input type="text" class="w-full border p-2 rounded mt-2" placeholder="Years Attended" data-i18n-placeholder="years">
+        </div>
+      </div>
+    </div>
+
+    <!-- Work Experience -->
+    <div>
+      <h2 class="section-heading" data-i18n="work_experience">Work Experience</h2>
+      <input type="text" class="w-full border p-2 rounded mt-1" placeholder="Company Name" data-i18n-placeholder="company_name">
+      <input type="text" class="w-full border p-2 rounded mt-2" placeholder="Job Title" data-i18n-placeholder="job_title">
+      <textarea class="w-full border p-2 rounded mt-2" rows="3" placeholder="Job Responsibilities" data-i18n-placeholder="job_responsibilities"></textarea>
+    </div>
+
+    <!-- Internship -->
+    <div>
+      <h2 class="section-heading" data-i18n="internships">Internships</h2>
+      <input type="text" class="w-full border p-2 rounded mt-1" placeholder="Organization Name" data-i18n-placeholder="organization_name">
+      <textarea class="w-full border p-2 rounded mt-2" rows="3" placeholder="Tasks & Skills Gained" data-i18n-placeholder="tasks_skills"></textarea>
+    </div>
+
+    <!-- Certifications -->
+    <div>
+      <h2 class="section-heading" data-i18n="certifications">Certifications</h2>
+      <input type="text" class="w-full border p-2 rounded mt-1" placeholder="Certification Name" data-i18n-placeholder="certification_name">
+      <input type="text" class="w-full border p-2 rounded mt-2" placeholder="Year" data-i18n-placeholder="certification_year">
+    </div>
+
+    <!-- Buttons -->
+    <div class="flex justify-end space-x-4 mt-6">
+      <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded" data-i18n="preview_cv">Preview CV</button>
+      <button class="bg-gray-800 hover:bg-gray-900 text-white px-4 py-2 rounded" data-i18n="download_cv">Download PDF</button>
+    </div>
+  </div>
+
+  <script>
+    // Profile picture
+    document.getElementById('profilePic').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        document.getElementById('profilePicPreview').src = event.target.result;
+      };
+      if (file) reader.readAsDataURL(file);
+    });
+
+    // Language + dark mode from localStorage
+    const lang = localStorage.getItem('language') || 'en';
+    if (localStorage.getItem('darkMode') === 'true') {
+      document.body.classList.add('dark-mode');
+    }
+
+    const translations = {
+      en: {
+        full_name: "Full Name",
+        profession: "Profession",
+        profile_summary: "Profile Summary",
+        summary_placeholder: "Write a brief summary...",
+        education: "Education",
+        primary_school: "Primary School",
+        secondary_school: "Secondary School",
+        university: "University",
+        school_name: "Name of School",
+        university_name: "University Name",
+        degree_field: "Degree & Field",
+        years: "Years (e.g., 2015–2019)",
+        work_experience: "Work Experience",
+        company_name: "Company Name",
+        job_title: "Job Title",
+        job_responsibilities: "Job Responsibilities",
+        internships: "Internships",
+        organization_name: "Organization Name",
+        tasks_skills: "Tasks & Skills Gained",
+        certifications: "Certifications",
+        certification_name: "Certification Name",
+        certification_year: "Year",
+        preview_cv: "Preview CV",
+        download_cv: "Download PDF"
+      },
+      fr: {
+        full_name: "Nom complet",
+        profession: "Profession",
+        profile_summary: "Résumé du profil",
+        summary_placeholder: "Écrivez un court résumé...",
+        education: "Éducation",
+        primary_school: "École primaire",
+        secondary_school: "Lycée",
+        university: "Université",
+        school_name: "Nom de l'école",
+        university_name: "Nom de l'université",
+        degree_field: "Diplôme & Domaine",
+        years: "Années (ex: 2015–2019)",
+        work_experience: "Expérience professionnelle",
+        company_name: "Nom de l'entreprise",
+        job_title: "Poste",
+        job_responsibilities: "Responsabilités",
+        internships: "Stages",
+        organization_name: "Nom de l'organisation",
+        tasks_skills: "Tâches et compétences",
+        certifications: "Certifications",
+        certification_name: "Nom de la certification",
+        certification_year: "Année",
+        preview_cv: "Aperçu du CV",
+        download_cv: "Télécharger PDF"
+      }
+    };
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      el.textContent = translations[lang][key];
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      el.placeholder = translations[lang][key];
+    });
+  </script>
+
+</body>
+</html>

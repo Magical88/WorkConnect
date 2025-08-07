@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CV Template 4 - Elegant Two Column</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+    }
+    .left-col {
+      background-color: #f3f4f6;
+      padding: 2rem;
+    }
+    .gold {
+      color: #b58900;
+    }
+    .gold-bg {
+      background-color: #fef3c7;
+    }
+  </style>
+</head>
+<body class="flex text-gray-900">
+
+  <!-- Left Column (Sidebar) -->
+  <aside class="left-col w-1/3 min-h-screen border-r">
+    <div class="text-center mb-6">
+      <img id="profileImage" src="https://via.placeholder.com/100" alt="Profile" class="w-24 h-24 rounded-full mx-auto mb-2 border-4 border-yellow-500 object-cover">
+      <h1 id="fullName" class="text-xl font-bold">Jane Doe</h1>
+      <p id="email" class="text-sm text-gray-700">jane.doe@email.com</p>
+      <p id="phone" class="text-sm text-gray-700">+237 6XX XXX XXX</p>
+      <p id="address" class="text-sm text-gray-700 mt-2">123 Goldline Street, Douala</p>
+    </div>
+
+    <div class="mb-6">
+      <h2 class="font-bold text-lg gold mb-2">Languages</h2>
+      <ul class="text-sm list-disc list-inside text-gray-800">
+        <li>English</li>
+        <li>French</li>
+        <li>Duala</li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="font-bold text-lg gold mb-2">Certifications</h2>
+      <ul class="text-sm list-disc list-inside text-gray-800">
+        <li>Excel for Finance – Coursera</li>
+        <li>Digital Marketing – Google</li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- Right Column (Main Content) -->
+  <main class="flex-1 p-8 space-y-6">
+
+    <!-- Profile -->
+    <section>
+      <h2 class="text-xl font-bold gold mb-1">Professional Summary</h2>
+      <p id="summary" class="text-gray-700">Result-oriented marketing specialist with 3+ years of experience leading digital campaigns and driving brand growth.</p>
+    </section>
+
+    <!-- Education -->
+    <section>
+      <h2 class="text-xl font-bold gold mb-1">Education</h2>
+      <div class="mb-3">
+        <h3 class="font-semibold">ESSEC Douala</h3>
+        <p class="text-sm">BSc in Marketing & Communication, 2018 – 2021</p>
+      </div>
+
+      <div class="mb-3">
+        <h3 class="font-semibold">Lycée Bilingue Bonaberi</h3>
+        <p class="text-sm">GCE A-Level – Commercial Series</p>
+      </div>
+    </section>
+
+    <!-- Work Experience -->
+    <section>
+      <h2 class="text-xl font-bold gold mb-1">Work Experience</h2>
+      <div class="mb-3">
+        <h3 class="font-semibold">Digital Marketing Intern – MTN Cameroon</h3>
+        <p class="text-sm text-gray-600">June – August 2021</p>
+        <ul class="list-disc list-inside text-sm text-gray-700">
+          <li>Assisted in launching digital ad campaigns</li>
+          <li>Managed social media posts and analytics</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Hobbies -->
+    <section>
+      <h2 class="text-xl font-bold gold mb-1">Hobbies</h2>
+      <p class="text-sm">Reading, Blogging, Volunteering, UI Design</p>
+    </section>
+  </main>
+
+</body>
+</html>

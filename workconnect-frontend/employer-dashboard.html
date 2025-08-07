@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title data-i18n="employer_dashboard_title">Employer Dashboard | WorkConnect CM</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body.dark-mode {
+      background-color: #1f2937;
+      color: #f9fafb;
+    }
+    body.dark-mode .bg-white {
+      background-color: #2d3748 !important;
+      color: #f9fafb;
+    }
+    body.dark-mode .bg-yellow-100 {
+      background-color: #4a5568 !important;
+    }
+    body.dark-mode footer {
+      background-color: #2d3748;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans">
+
+  <!-- Navbar -->
+  <header class="bg-blue-900 text-white py-4 px-6 flex justify-between items-center shadow-md">
+    <h1 class="text-2xl font-bold" data-i18n="workconnect_cm">WorkConnect CM</h1>
+    <div class="flex gap-4 items-center">
+      <button id="toggleDark" class="px-3 py-1 bg-gray-700 rounded">🌙</button>
+      <select id="languageToggle" class="text-black px-2 py-1 rounded">
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+      </select>
+      <nav>
+        <a href="index.html" class="hover:underline mx-2" data-i18n="home">Home</a>
+        <a href="submit-job.html" class="hover:underline mx-2" data-i18n="post_job">Post Job</a>
+        <a href="#" onclick="logout()" class="hover:underline mx-2" data-i18n="logout">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-4xl mx-auto py-10 px-4">
+    <h2 class="text-2xl font-semibold mb-4" data-i18n="employer_dashboard_heading">Welcome to your Dashboard</h2>
+
+    <section class="bg-yellow-100 p-6 rounded-lg shadow">
+      <h3 class="text-xl font-semibold mb-2" data-i18n="your_posted_jobs">Your Posted Jobs</h3>
+      <div id="employer-posted-jobs" class="text-gray-700">
+        Loading your posted jobs...
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white pt-10 pb-6 mt-16">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-5 gap-8 text-sm">
+      <div>
+        <img src="logo.png" alt="WorkConnect CM Logo" class="w-16 h-16 mb-2 rounded shadow-lg" />
+        <p class="text-gray-300" data-i18n="footer_description">
+          WorkConnect CM is your trusted partner for job search and hiring in Cameroon.
+        </p>
+      </div>
+      <div>
+        <h3 class="font-bold mb-3 text-purple-400" data-i18n="about_us">About Us</h3>
+        <ul class="space-y-2 text-gray-400">
+          <li><a href="our-story.html" class="hover:underline" data-i18n="our_story">Our Story</a></li>
+          <li><a href="careers.html" class="hover:underline" data-i18n="careers">Careers</a></li>
+          <li><a href="team.html" class="hover:underline" data-i18n="team">Team</a></li>
+          <li><a href="press.html" class="hover:underline" data-i18n="press">Press</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-bold mb-3 text-purple-400" data-i18n="services">Services</h3>
+        <ul class="space-y-2 text-gray-400">
+          <li><a href="#" class="hover:underline" data-i18n="find_jobs">Find Jobs</a></li>
+          <li><a href="#" class="hover:underline" data-i18n="post_a_job">Post a Job</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-bold mb-3 text-purple-400" data-i18n="contact">Contact</h3>
+        <p class="text-gray-400"><span data-i18n="email">Email</span>: info@workconnect.cm</p>
+        <p class="text-gray-400"><span data-i18n="phone">Phone</span>: +237 6XX XXX XXX</p>
+        <p class="text-gray-400"><span data-i18n="location">Location</span>: Yaoundé, Cameroon</p>
+      </div>
+      <div>
+        <h3 class="font-bold mb-3 text-purple-400" data-i18n="follow_us">Follow Us</h3>
+        <div class="flex space-x-4 mt-2">
+          <a href="#" class="hover:text-purple-300">Instagram</a>
+          <a href="#" class="hover:text-purple-300">Tiktok</a>
+          <a href="#" class="hover:text-purple-300">Facebook</a>
+          <a href="#" class="hover:text-purple-300">Twitter</a>
+        </div>
+      </div>
+    </div>
+    <div class="mt-10 border-t border-gray-700 pt-4 text-center text-gray-500 text-xs" data-i18n="copyright">
+      &copy; 2025 WorkConnect CM. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    const jobsContainer = document.getElementById('employer-posted-jobs');
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const token = localStorage.getItem('token');
+      if (!token) {
+        jobsContainer.innerHTML = '<p class="text-red-600" data-i18n="not_logged_in">You are not logged in.</p>';
+        return;
+      }
+
+      try {
+        const res = await fetch('http://localhost:5001/api/jobs/my-jobs', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+          jobsContainer.innerHTML = data.length === 0
+            ? '<p class="text-gray-600" data-i18n="no_posted_jobs">You have no posted jobs.</p>'
+            : data.map(job => `
+              <div class="bg-white p-4 rounded shadow mb-4">
+                <h4 class="text-lg font-semibold">${job.title}</h4>
+                <p><strong data-i18n="company">Company:</strong> ${job.company}</p>
+                <p><strong data-i18n="location">Location:</strong> ${job.location}</p>
+                <p><strong data-i18n="salary">Salary:</strong> ${job.salary}</p>
+                <p>${job.description}</p>
+              </div>
+            `).join('');
+        } else {
+          jobsContainer.innerHTML = `<p class="text-red-600">${data.msg || 'Failed to load posted jobs.'}</p>`;
+        }
+      } catch (err) {
+        console.error(err);
+        jobsContainer.innerHTML = '<p class="text-red-600">Error loading posted jobs.</p>';
+      }
+    });
+
+    function logout() {
+      localStorage.removeItem('token');
+      window.location.href = 'login.html';
+    }
+
+    // DARK MODE TOGGLE
+    const toggleDark = document.getElementById("toggleDark");
+    const html = document.documentElement;
+    if (localStorage.getItem("darkMode") === "enabled") {
+      document.body.classList.add("dark-mode");
+    }
+    toggleDark.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+      localStorage.setItem("darkMode", document.body.classList.contains("dark-mode") ? "enabled" : "disabled");
+    });
+
+    // LANGUAGE TOGGLE
+    const translations = {
+      en: {
+        employer_dashboard_title: "Employer Dashboard | WorkConnect CM",
+        workconnect_cm: "WorkConnect CM",
+        home: "Home",
+        post_job: "Post Job",
+        logout: "Logout",
+        employer_dashboard_heading: "Welcome to your Dashboard",
+        your_posted_jobs: "Your Posted Jobs",
+        not_logged_in: "You are not logged in.",
+        no_posted_jobs: "You have no posted jobs.",
+        company: "Company:",
+        location: "Location:",
+        salary: "Salary:",
+        footer_description: "WorkConnect CM is your trusted partner for job search and hiring in Cameroon.",
+        about_us: "About Us",
+        our_story: "Our Story",
+        careers: "Careers",
+        team: "Team",
+        press: "Press",
+        services: "Services",
+        find_jobs: "Find Jobs",
+        post_a_job: "Post a Job",
+        contact: "Contact",
+        email: "Email",
+        phone: "Phone",
+        follow_us: "Follow Us",
+        copyright: "© 2025 WorkConnect CM. All rights reserved."
+      },
+      fr: {
+        employer_dashboard_title: "Tableau de bord de l'employeur | WorkConnect CM",
+        workconnect_cm: "WorkConnect CM",
+        home: "Accueil",
+        post_job: "Publier une offre",
+        logout: "Déconnexion",
+        employer_dashboard_heading: "Bienvenue sur votre tableau de bord",
+        your_posted_jobs: "Vos Offres Publiées",
+        not_logged_in: "Vous n'êtes pas connecté.",
+        no_posted_jobs: "Vous n'avez publié aucune offre.",
+        company: "Entreprise :",
+        location: "Localisation :",
+        salary: "Salaire :",
+        footer_description: "WorkConnect CM est votre partenaire de confiance pour la recherche d'emploi au Cameroun.",
+        about_us: "À Propos",
+        our_story: "Notre Histoire",
+        careers: "Carrières",
+        team: "Équipe",
+        press: "Presse",
+        services: "Services",
+        find_jobs: "Trouver un emploi",
+        post_a_job: "Publier une offre",
+        contact: "Contact",
+        email: "Email",
+        phone: "Téléphone",
+        follow_us: "Suivez-nous",
+        copyright: "© 2025 WorkConnect CM. Tous droits réservés."
+      }
+    };
+
+    const languageToggle = document.getElementById('languageToggle');
+    function applyTranslations(lang) {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+    }
+
+    const savedLang = localStorage.getItem('language') || 'en';
+    languageToggle.value = savedLang;
+    applyTranslations(savedLang);
+
+    languageToggle.addEventListener('change', () => {
+      const lang = languageToggle.value;
+      localStorage.setItem('language', lang);
+      applyTranslations(lang);
+    });
+  </script>
+
+</body>
+</html>

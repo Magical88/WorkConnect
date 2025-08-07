@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CV - Modern Yellow Black</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #f5f5f5;
+    }
+    .yellow-section {
+      background-color: #f6c443;
+      color: #1f1f1f;
+      padding: 20px;
+      border-bottom: 5px solid #1f1f1f;
+    }
+    .profile-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 9999px;
+      border: 5px solid #f6c443;
+      object-fit: cover;
+    }
+    .certifications-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+  </style>
+</head>
+<body class="text-gray-900">
+  <!-- Header Section -->
+  <section class="yellow-section flex justify-between items-center">
+    <div>
+      <h1 class="text-3xl font-bold">AUDREY STONE</h1>
+      <p class="text-lg">Managing Director</p>
+      <p class="mt-4 max-w-xl">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis vel enim eu risus commodo venenatis. 
+        Ut placerat magna vitae nibh efficitur, a hendrerit sem malesuada.
+      </p>
+    </div>
+    <img src="https://i.imgur.com/0y0y0y0.png" alt="Profile Picture" class="profile-img">
+  </section>
+
+  <!-- Main Content -->
+  <section class="p-6 grid grid-cols-1 md:grid-cols-3 gap-6 bg-white">
+    <!-- Work Experience -->
+    <div class="md:col-span-2">
+      <h2 class="text-xl font-semibold border-b-2 border-yellow-500 mb-3">Work Experience</h2>
+      <div class="mb-4">
+        <h3 class="font-bold">Marketing Expert</h3>
+        <p class="text-sm text-gray-500">Company Futura Ltd | 2012–2020</p>
+        <p class="text-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      </div>
+      <div class="mb-4">
+        <h3 class="font-bold">Graphic Design Expert</h3>
+        <p class="text-sm text-gray-500">Company Futura Ltd | 2010–2012</p>
+        <p class="text-sm">Duis aute irure dolor in reprehenderit in voluptate velit.</p>
+      </div>
+      <div>
+        <h3 class="font-bold">Account Executive</h3>
+        <p class="text-sm text-gray-500">Company Futura Ltd | 2008–2010</p>
+        <p class="text-sm">Excepteur sint occaecat cupidatat non proident.</p>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div>
+      <h2 class="text-xl font-semibold border-b-2 border-yellow-500 mb-3">Skills</h2>
+      <ul class="list-disc pl-5 mb-6">
+        <li>Adobe Photoshop</li>
+        <li>Adobe Illustrator</li>
+        <li>MS Word</li>
+        <li>MS Excel</li>
+        <li>MS PowerPoint</li>
+      </ul>
+
+      <h2 class="text-xl font-semibold border-b-2 border-yellow-500 mb-3">Education</h2>
+      <div class="mb-4">
+        <h3 class="font-bold">MBA</h3>
+        <p class="text-sm text-gray-500">Columbia University | 2009</p>
+      </div>
+      <div class="mb-4">
+        <h3 class="font-bold">Postgraduate Diploma</h3>
+        <p class="text-sm text-gray-500">Columbia University | 2007</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications & Contact -->
+  <section class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6 bg-gray-100">
+    <!-- Certifications -->
+    <div>
+      <h2 class="text-xl font-semibold border-b-2 border-yellow-500 mb-3">Certifications</h2>
+      <div class="certifications-grid">
+        <div class="bg-white p-3 rounded shadow">
+          <h4 class="font-semibold">Google UX Design</h4>
+          <p class="text-sm text-gray-500">Google Inc | 2022</p>
+        </div>
+        <div class="bg-white p-3 rounded shadow">
+          <h4 class="font-semibold">PMP® Certification</h4>
+          <p class="text-sm text-gray-500">PMI Institute | 2021</p>
+        </div>
+        <div class="bg-white p-3 rounded shadow">
+          <h4 class="font-semibold">Digital Marketing Pro</h4>
+          <p class="text-sm text-gray-500">HubSpot | 2023</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div>
+      <h2 class="text-xl font-semibold border-b-2 border-yellow-500 mb-3">Contact</h2>
+      <ul class="space-y-2">
+        <li><strong>Phone:</strong> +000 123 456 789</li>
+        <li><strong>Email:</strong> audrey.stone@email.com</li>
+        <li><strong>Website:</strong> www.yourwebsite.com</li>
+        <li><strong>Address:</strong> Your Address Here</li>
+      </ul>
+    </div>
+  </section>
+</body>
+</html>
